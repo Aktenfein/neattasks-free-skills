@@ -2,25 +2,29 @@
 
 Check captions, inventory exports and media before handing them off. These five tools run locally with a short Python command. Each folder includes a `SKILL.md` for Codex or a compatible agent, a readable script and an editable example job.
 
+## Download a skill
+
+Choose **ZIP** for the tool you need. Extract it and open the included `SKILL.md` in your agent, or run the Python script locally. All five tools require Python 3.10 or later.
+
+| Skill source | Download | Input | Result | Requirements beyond Python |
+| --- | --- | --- | --- | --- |
+| [Subtitle Error Scanner](subtitle-error-scanner.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/subtitle-error-scanner-v1.0.0/subtitle-error-scanner.zip "Download Subtitle Error Scanner") | UTF-8 SRT | Cue numbers, overlaps and readability flags | None |
+| [Shopify CSV Health Check](shopify-csv-health-check.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/shopify-csv-health-check-v1.0.0/shopify-csv-health-check.zip "Download Shopify CSV Health Check") | Stock counts by SKU and location | Source records for duplicate keys and suspect counts | None |
+| [Video Timestamp Planner](video-timestamp-planner.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/video-timestamp-planner-v1.0.0/video-timestamp-planner.zip "Download Video Timestamp Planner") | Named clip ranges and duration | A cut list and overlap review | None |
+| [Video Resolution Checker](video-resolution-checker.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/video-resolution-checker-v1.0.0/video-resolution-checker.zip "Download Video Resolution Checker") | 1–300 video files | Dimensions, orientation, aspect ratio, codec and FPS | ffprobe |
+| [Product Image Size Analyzer](product-image-size-analyzer.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/product-image-size-analyzer-v1.0.0/product-image-size-analyzer.zip "Download Product Image Size Analyzer") | 1–500 photos | A CSV sorted by bytes with size warnings | Pillow 10.1+ |
+
+You can also download [all five skills together](neattasks-free-skills.zip) or browse the [individual releases](https://github.com/Aktenfein/neattasks-free-skills/releases) for setup notes and examples.
+
 ## Try a sample in under a minute
 
-Download [the five skill folders, examples and guides](neattasks-free-skills.zip) and extract them. The five individual Python files here are identical copies of the scripts for easy code review. In a terminal inside the extracted folder, run the following command with Python 3.10 or later. On Windows, `py -3` also works.
+Download [Subtitle Error Scanner](https://github.com/Aktenfein/neattasks-free-skills/releases/download/subtitle-error-scanner-v1.0.0/subtitle-error-scanner.zip) and extract it. Open a terminal in the folder containing `subtitle-error-scanner/` and run the following command with Python 3.10 or later. On Windows, `py -3` also works.
 
 ```sh
 python subtitle-error-scanner/scripts/run.py subtitle-error-scanner/examples/job.json my-first-check
 ```
 
 Open `my-first-check/flags.csv`. The second subtitle starts at 2.1 s while the first one ends at 2.2 s. The scanner finds that overlap and flags the short reading time. Change the start to 2.2 s and the end to 4 s in a copy of the sample. Move the third cue later, then rerun with a fresh destination to check the difference.
-
-## Pick a task
-
-| Skill | Input | Result | Requirements beyond Python |
-| --- | --- | --- | --- |
-| [Subtitle Error Scanner](subtitle-error-scanner.py) | UTF-8 SRT | Cue numbers, overlaps and readability flags | None |
-| [Shopify CSV Health Check](shopify-csv-health-check.py) | Stock counts by SKU and location | Source records for duplicate keys and suspect counts | None |
-| [Video Timestamp Planner](video-timestamp-planner.py) | Named clip ranges and duration | A cut list and overlap review | None |
-| [Video Resolution Checker](video-resolution-checker.py) | 1–300 video files | Dimensions, orientation, aspect ratio, codec and FPS | ffprobe |
-| [Product Image Size Analyzer](product-image-size-analyzer.py) | 1–500 photos | A CSV sorted by bytes with size warnings | Pillow 10.1+ |
 
 Two more examples that work with the included data:
 
