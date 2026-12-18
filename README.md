@@ -39,4 +39,14 @@ Copy the relevant example job, replace its paths and choose a new output directo
 
 The scripts make no network requests and require no API keys. Your agent may have its own data handling settings. Keep sensitive input files outside public repositories. Review findings before any edits or imports. These five tools are free to run on your own files. Please use synthetic examples when reporting issues.
 
+## Optional paid tools
+
+The five checks above work on their own. If you want to act on a result, these NeatTasks downloads are available separately. Gumroad handles checkout and delivers the files.
+
+| After you run… | What you can do next | Paid download |
+| --- | --- | --- |
+| Subtitle Error Scanner | Trim short overlaps and flag captions that need manual edits. | [Caption Repair Kit](https://neattasks.gumroad.com/l/caption-repair-kit?utm_source=github&utm_medium=referral&utm_campaign=neattasks_free_skills&utm_content=caption-repair-kit) |
+| Video Timestamp Planner | Export named MP4 clips from a CSV cut list. | [Timecode Batch Export](https://neattasks.gumroad.com/l/timecode-batch-export?utm_source=github&utm_medium=referral&utm_campaign=neattasks_free_skills&utm_content=timecode-batch-export) |
+| Shopify CSV Health Check | Compare warehouse counts by SKU and location, then export only the changes you approve. | [Shopify Stock Review](https://neattasks.gumroad.com/l/shopify-stock-review?utm_source=github&utm_medium=referral&utm_campaign=neattasks_free_skills&utm_content=shopify-stock-review) |
+
 Built by **NeatTasks**. For additional editing and shop tools, visit [our catalog](https://neattasks.gumroad.com?utm_source=github&utm_medium=referral&utm_campaign=neattasks).
