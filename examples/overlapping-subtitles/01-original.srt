@@ -1,0 +1,11 @@
+1
+00:00:00,200 --> 00:00:02,200
+Make a copy first.
+
+2
+00:00:02,100 --> 00:00:03,200
+Keep the original file safe.
+
+3
+00:00:04,000 --> 00:00:06,000
+Check the copy for errors.

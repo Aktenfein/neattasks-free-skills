@@ -1,0 +1,19 @@
+{
+  "records": 5,
+  "keys": 4,
+  "findings": [
+    [
+      6,
+      "0021",
+      "Central, East",
+      "blank or non-integer quantity"
+    ],
+    [
+      "2,4",
+      "0017",
+      "North",
+      "repeated key"
+    ]
+  ],
+  "scope": "Structural review, not import approval"
+}

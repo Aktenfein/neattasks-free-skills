@@ -1,0 +1,15 @@
+{
+  "blocks": 3,
+  "flagged": [
+    {
+      "block": 2,
+      "start": 2.2,
+      "end": 3.2,
+      "issues": [
+        "fast reading"
+      ]
+    }
+  ],
+  "max_cps": 20.0,
+  "line_limit": 42
+}

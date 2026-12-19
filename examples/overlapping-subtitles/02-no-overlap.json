@@ -1,0 +1,5 @@
+{
+  "srt": "02-no-overlap.srt",
+  "line_limit": 42,
+  "max_cps": 20
+}
