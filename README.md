@@ -4,11 +4,11 @@ Check captions, inventory exports and media before handing them off. These fifte
 
 [Video, audio, image and analytics checks](#ten-more-free-checks) · [All releases](https://github.com/Aktenfein/neattasks-free-skills/releases)
 
-## Two small files you can inspect before installing anything
+## Two examples you can inspect before installing anything
 
 | Problem | What to look for |
 | --- | --- |
-| [Why is a subtitle harder to read after fixing an overlap?](examples/overlapping-subtitles/) | Moving a cue by 100 ms fixes the overlap but raises its reading speed to 28 characters per second. Compare three SRT files and their reports. |
+| [Why is a subtitle harder to read after fixing an overlap?](examples/overlapping-subtitles/) | Moving a cue by 100 ms fixes the overlap but raises its reading speed to 28 characters per second. [Download all three SRT files, the scanner and reports](https://github.com/Aktenfein/neattasks-free-skills/releases/download/srt-overlap-example-v1.0.0/overlapping-subtitles.zip). |
 | [Is a repeated SKU a duplicate?](examples/inventory-locations/) | Compare the same SKU at two stores with two counts at one store. See why a blank quantity needs different treatment from zero. |
 
 Each example includes the exact inputs, commands and results. The Python scripts run on your machine with no account or API key.
