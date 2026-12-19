@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subtitle Glossary and Brand Name Finder"
+  short_description: "Match glossary entries to SRT cues"
+  default_prompt: "Use $subtitle-term-finder to check the spelling of product names in my subtitles."

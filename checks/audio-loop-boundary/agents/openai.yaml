@@ -1,0 +1,4 @@
+interface:
+  display_name: "WAV Loop Boundary Checker"
+  short_description: "Read PCM endpoint samples"
+  default_prompt: "Use $audio-loop-boundary to check my loop boundary by channel."

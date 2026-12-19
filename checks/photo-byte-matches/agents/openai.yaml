@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exact Photo Duplicate Groups"
+  short_description: "Read files in small chunks"
+  default_prompt: "Use $photo-byte-matches to group byte-identical images in this folder."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audio Silence Map"
+  short_description: "Detect quiet passages with FFmpeg"
+  default_prompt: "Use $silence-time-map to find pauses longer than half a second."

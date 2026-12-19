@@ -1,0 +1,4 @@
+interface:
+  display_name: "UTM Link Audit from CSV"
+  short_description: "Check source, medium and campaign"
+  default_prompt: "Use $utm-link-audit to check the tracking fields before I schedule a campaign."

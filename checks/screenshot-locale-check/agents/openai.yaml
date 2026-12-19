@@ -1,0 +1,4 @@
+interface:
+  display_name: "Screenshot Translation Coverage Checker"
+  short_description: "Detect blank translations"
+  default_prompt: "Use $screenshot-locale-check to find gaps in my screenshot translations."

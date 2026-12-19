@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Console Brand and Nonbrand Query Split"
+  short_description: "Use a custom brand list"
+  default_prompt: "Use $search-brand-split to split my Search Console query export by brand."

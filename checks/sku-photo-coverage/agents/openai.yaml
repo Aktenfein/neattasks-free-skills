@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Photo Coverage Checker by SKU and View"
+  short_description: "Preserve leading zeros"
+  default_prompt: "Use $sku-photo-coverage to which products still need a back photo?"

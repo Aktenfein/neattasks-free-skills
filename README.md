@@ -1,10 +1,10 @@
 # NeatTasks · Free local skills
 
-Check captions, inventory exports and media before handing them off. These five tools run locally with a short Python command. Each folder includes a `SKILL.md` for Codex or a compatible agent, a readable script and an editable example job.
+Check captions, inventory exports and media before handing them off. These fifteen tools run locally with a short Python command. Each folder includes a `SKILL.md` for Codex or a compatible agent, a readable script and an editable example job.
 
 ## Download a skill
 
-Choose **ZIP** for the tool you need. Extract it and open the included `SKILL.md` in your agent, or run the Python script locally. All five tools require Python 3.10 or later.
+Choose **ZIP** for the tool you need. Extract it and open the included `SKILL.md` in your agent, or run the Python script locally. All tools require Python 3.10 or later.
 
 | Skill source | Download | Input | Result | Requirements beyond Python |
 | --- | --- | --- | --- | --- |
@@ -14,7 +14,31 @@ Choose **ZIP** for the tool you need. Extract it and open the included `SKILL.md
 | [Video Resolution Checker](video-resolution-checker.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/video-resolution-checker-v1.0.0/video-resolution-checker.zip "Download Video Resolution Checker") | 1–300 video files | Dimensions, orientation, aspect ratio, codec and FPS | ffprobe |
 | [Product Image Size Analyzer](product-image-size-analyzer.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/product-image-size-analyzer-v1.0.0/product-image-size-analyzer.zip "Download Product Image Size Analyzer") | 1–500 photos | A CSV sorted by bytes with size warnings | Pillow 10.1+ |
 
-You can also download [all five skills together](neattasks-free-skills.zip) or browse the [individual releases](https://github.com/Aktenfein/neattasks-free-skills/releases) for setup notes and examples.
+You can also download [the five original skills together](neattasks-free-skills.zip) or browse the [individual releases](https://github.com/Aktenfein/neattasks-free-skills/releases) for setup notes and examples.
+
+## Ten more free checks
+
+Use these independently. The final column links to optional paid NeatTasks products on Agensi. No account or purchase is required to run the checks.
+
+| Source and instructions | Download | What it checks | Beyond Python | Optional paid workflow |
+| --- | --- | --- | --- | --- |
+| [YouTube Chapter Timestamp Checker](checks/chapter-list-check) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/chapter-list-check.zip) | Test the zero start | — | [Create chapter exports](https://agensi.io/skills/youtube-chapters-from-csv-with-webvtt-and-ffmetadata?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=chapter-list-check) |
+| [Subtitle Glossary and Brand Name Finder for SRT](checks/subtitle-term-finder) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/subtitle-term-finder.zip) | Match glossary entries to SRT cues | — | [Repair subtitle overlaps](https://agensi.io/skills/fix-overlapping-subtitles-in-srt-and-webvtt-files?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=subtitle-term-finder) |
+| [WAV Loop Boundary Checker](checks/audio-loop-boundary) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/audio-loop-boundary.zip) | Read PCM endpoint samples | — | [Cut footage to a beat](https://agensi.io/skills/cut-video-clips-to-music-beats-with-bpm-detection?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=audio-loop-boundary) |
+| [Audio Silence Map for WAV Files](checks/silence-time-map) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/silence-time-map.zip) | Detect quiet passages with FFmpeg | FFmpeg and ffprobe 6+ | [Remove pauses](https://agensi.io/skills/remove-silent-pauses-from-talking-head-videos?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=silence-time-map) |
+| [Product Photo Coverage Checker by SKU and View](checks/sku-photo-coverage) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/sku-photo-coverage.zip) | Preserve leading zeros | — | [Match images to SKUs](https://agensi.io/skills/product-photo-matcher?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=sku-photo-coverage) |
+| [UTM Link Audit from CSV](checks/utm-link-audit) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/utm-link-audit.zip) | Check source, medium and campaign | — | [Build campaign links](https://agensi.io/skills/bulk-utm-campaign-link-builder-from-csv?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=utm-link-audit) |
+| [Screenshot Translation Coverage Checker](checks/screenshot-locale-check) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/screenshot-locale-check.zip) | Detect blank translations | — | [Render localized screens](https://agensi.io/skills/localize-app-store-screenshots-from-a-translation-csv?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=screenshot-locale-check) |
+| [Exact Photo Duplicate Groups](checks/photo-byte-matches) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/photo-byte-matches.zip) | Read files in small chunks | — | [Find similar photos](https://agensi.io/skills/find-duplicate-and-similar-product-photos?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=photo-byte-matches) |
+| [Podcast LUFS and True Peak Checker](checks/podcast-lufs-check) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/podcast-lufs-check.zip) | Read LUFS and dBTP | FFmpeg 6+ | [Level podcast audio](https://agensi.io/skills/podcast-loudness-leveler-with-lufs-and-true-peak-report?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=podcast-lufs-check) |
+| [Search Console Brand and Nonbrand Query Split](checks/search-brand-split) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/search-brand-split.zip) | Use a custom brand list | — | [Prioritize SEO opportunities](https://agensi.io/skills/google-search-console-seo-opportunities-from-csv-exports?utm_source=github&utm_medium=referral&utm_campaign=free_checks&utm_content=search-brand-split) |
+
+Extract one ZIP, open its folder and try the sample. Choose a new folder for each run. Each check produces an HTML report, CSV and JSON. Supply only trusted local files. The scripts do not upload them.
+
+```sh
+python examples/make_sample.py sample
+python scripts/check.py sample review
+```
 
 ## Try a sample in under a minute
 

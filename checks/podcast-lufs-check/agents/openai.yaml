@@ -1,0 +1,4 @@
+interface:
+  display_name: "Podcast LUFS and True Peak Checker"
+  short_description: "Read LUFS and dBTP"
+  default_prompt: "Use $podcast-lufs-check to check these episodes against a -16 LUFS reference."
