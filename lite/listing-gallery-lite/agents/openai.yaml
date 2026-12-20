@@ -1,0 +1,4 @@
+interface:
+  display_name: "Listing Gallery Lite"
+  short_description: "Center an existing product photograph or screenshot on a 1600"
+  default_prompt: "Use $listing-gallery-lite with my local files and show me what to check."

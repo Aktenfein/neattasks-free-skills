@@ -1,8 +1,29 @@
 # NeatTasks · Free local skills
 
-Check captions, inventory exports and media before handing them off. These fifteen tools run locally with a short Python command. Each skill ZIP includes a `SKILL.md` for Codex or a compatible agent, a readable script and a sample job or local sample generator.
+Check captions, inventory exports and media before handing them off. The original fifteen checks run locally with a short Python command. Each skill ZIP includes a `SKILL.md` for Codex or a compatible agent, a readable script and a sample job or local sample generator.
 
 [Video, audio, image and analytics checks](#ten-more-free-checks) · [All releases](https://github.com/Aktenfein/neattasks-free-skills/releases)
+
+## Make a first export with a free Lite skill
+
+These four additional tools work locally. Use a copy of your own media. No sign-in, external API key or watermark is required by these scripts.
+
+| Skill and source | Download | Result | Requirements | Optional paid workflow |
+| --- | --- | --- | --- | --- |
+| [Product Page Lite](lite/product-page-lite/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/product-page-lite.zip) | Turn a local photo and copy into a standalone HTML preview. | Python 3.10+ | [Variants and stock states](https://agensi.io/skills/product-page-studio-build-a-responsive-store-landing-page?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=product-page) |
+| [Video Creator Lite](lite/video-creator-lite/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/video-creator-lite.zip) | Cut one SDR clip by start and end time. | Python 3.10+, FFmpeg 6+ | [Music, captions and four formats](https://agensi.io/skills/video-creator-studio-cut-clips-to-music-with-captions?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=video-creator) |
+| [Listing Gallery Lite](lite/listing-gallery-lite/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/listing-gallery-lite.zip) | Make a titled 1600 × 1200 PNG from one photo. | Python 3.10+, Pillow 10.1+ | [Six images and a review page](https://agensi.io/skills/product-listing-images-from-screenshots-and-photos?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=listing-gallery) |
+| [Video Compressor Lite](lite/video-compressor-lite/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/raw/refs/heads/main/downloads/video-compressor-lite.zip) | Check that a single-pass MP4 fits an upload cap. | Python 3.10+, FFmpeg 6+ | [Two-pass encoding and size retries](https://agensi.io/skills/compress-video-to-a-target-file-size-in-mb?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=video-compressor) |
+
+1. Download one ZIP and unpack it to a new folder. Read the included `SKILL.md` before running the script. You can also copy the folder containing that file to `~/.codex/skills/` without replacing an installed skill.
+2. Run `python --version` in a terminal. On Windows try `py -3` if needed. Video tools also require `ffmpeg -version` and `ffprobe -version` with H.264 and AAC encoding. Listing Gallery Lite uses Pillow with FreeType.
+3. From inside the unpacked skill folder run the command in `SKILL.md`, using your own local file and a new output name. For example, with Product Page Lite and a local photo you can run
+
+```sh
+python scripts/run.py "photo.jpg" "preview.html" --title "Field mug" --text "A small stoneware cup."
+```
+
+Open the file locally to check it. The embedded photo includes any original metadata. To report a problem, [open an issue](https://github.com/Aktenfein/neattasks-free-skills/issues) with your tool version, expected result and a synthetic example. Please leave out customer data, personal files and credentials.
 
 ## Two examples you can inspect before installing anything
 
@@ -76,7 +97,7 @@ Copy the relevant example job, replace its paths and choose a new output directo
 
 > Check stock.csv using SKU, Location and On hand (new). Report repeated pairs and blank quantities. Keep the original file intact.
 
-The scripts make no network requests and require no API keys. Your agent may have its own data handling settings. Keep sensitive input files outside public repositories. Review findings before any edits or imports. All fifteen tools are free to run on your own files. Please use synthetic examples when reporting issues.
+The scripts make no network requests and require no API keys. Your agent may have its own data handling settings. Keep sensitive input files outside public repositories. Review findings before any edits or imports. All nineteen tools are free to run on your own files. Please use synthetic examples when reporting issues.
 
 ## Optional paid tools
 

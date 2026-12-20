@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Compressor Lite"
+  short_description: "Compress one local SDR video in a single pass and verify that"
+  default_prompt: "Use $video-compressor-lite with my local files and show me what to check."

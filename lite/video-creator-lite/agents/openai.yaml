@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Creator Lite"
+  short_description: "Trim one SDR video to a start and end time and verify the expo"
+  default_prompt: "Use $video-creator-lite with my local files and show me what to check."

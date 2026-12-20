@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Page Lite"
+  short_description: "Make a single offline HTML product preview from one local phot"
+  default_prompt: "Use $product-page-lite with my local files and show me what to check."
