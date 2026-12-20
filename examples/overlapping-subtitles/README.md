@@ -32,4 +32,4 @@ Open each new folder's `flags.csv` or `result.json`. Choose a fresh folder name 
 
 Make a copy of a JSON job and set `srt` to the relative path of your own UTF-8 SRT. Choose a reading limit that fits the audience. Before extending a cue, check the voice, the next shot and the following cue in playback. Intentional overlap can be useful for simultaneous speakers. This example tests text timing only.
 
-NeatTasks · [All 15 free tools](https://github.com/Aktenfein/neattasks-free-skills) · [Scanner source](https://github.com/Aktenfein/neattasks-free-skills/blob/main/subtitle-error-scanner.py)
+NeatTasks · [All 19 free tools](https://github.com/Aktenfein/neattasks-free-skills) · [Four free Lite exports](../../README.md#make-a-first-export-with-a-free-lite-skill) · [Scanner source](https://github.com/Aktenfein/neattasks-free-skills/blob/main/subtitle-error-scanner.py)
