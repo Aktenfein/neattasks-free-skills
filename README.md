@@ -1,8 +1,20 @@
 # NeatTasks · Free local skills for Codex and Python
 
-Check SRT subtitles, Shopify inventory CSVs, product photos and video files before handing them off. The original fifteen checks run locally with a short Python command. Each of those fifteen ZIPs includes a `SKILL.md` for Codex or a compatible agent, a readable script and a sample job or local sample generator.
+Check SRT subtitles, Shopify inventory CSVs, product photos and video files before handing them off. The 20 checks run locally with a short Python command. Each of those 20 ZIPs includes a `SKILL.md` for Codex or a compatible agent, a readable script and a sample job or local sample generator.
 
 [Video, audio, image and analytics checks](#ten-more-free-checks) · [All releases](https://github.com/Aktenfein/neattasks-free-skills/releases)
+
+## Five new checks for video, podcasts and shops
+
+Choose one ZIP and unpack it in its own folder. Open `SKILL.md` or run the included example with Python 3.10 or later. Each check prints JSON and works without an account. Optional full workflows are paid products by NeatTasks.
+
+| Free skill and source | ZIP | Example result | Optional paid workflow |
+| --- | --- | --- | --- |
+| [Subtitle End Check](checks/subtitle-end-check/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/delivery-checks-v1.0.0/subtitle-end-check.zip) | Cue 2 ends at 184.200 s in a 182 s video. It runs 2.200 s past the cut. | [Course Delivery Kit](https://agensi.io/skills/course-video-packager-for-lessons-captions-and-worksheets?utm_source=github&utm_medium=referral&utm_campaign=free_checks_21&utm_content=subtitle-end-check) |
+| [GoPro Chapter Check](checks/gopro-chapter-check/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/delivery-checks-v1.0.0/gopro-chapter-check.zip) | GX010042.MP4, GX020042.MP4 and GX040042.MP4 point to one gap. Look for GX030042.MP4. | [Camera Chapter Map](https://agensi.io/skills/gopro-chapter-gaps-and-multi-camera-coverage-timeline?utm_source=github&utm_medium=referral&utm_campaign=free_checks_21&utm_content=gopro-chapter-check) |
+| [Podcast Transcript Inventory](checks/podcast-transcript-inventory/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/delivery-checks-v1.0.0/podcast-transcript-inventory.zip) | Three episodes checked for German. One has a German transcript, one has no link and one only lists English. | [Podcast Feed Handover](https://agensi.io/skills/podcast-rss-migration-check-for-transcripts-and-chapters?utm_source=github&utm_medium=referral&utm_campaign=free_checks_21&utm_content=podcast-transcript-inventory) |
+| [Sale Time Preview](checks/sale-time-preview/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/delivery-checks-v1.0.0/sale-time-preview.zip) | A 22:00 to 03:30 sale at +02:00 starts at 20:00 UTC, or 16:00 at −04:00. It runs 5 h 30 min. | [Sale Window Check](https://agensi.io/skills/merchant-feed-sale-price-schedule-and-time-zone-check?utm_source=github&utm_medium=referral&utm_campaign=free_checks_21&utm_content=sale-time-preview) |
+| [Size Chart Coverage](checks/size-chart-coverage/SKILL.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/delivery-checks-v1.0.0/size-chart-coverage.zip) | TEE-01 offers S, M, L and XL. Its supplier chart covers three of four sizes. L is missing. | [Size Chart Mapper](https://agensi.io/skills/supplier-size-charts-to-product-html-with-unit-checks?utm_source=github&utm_medium=referral&utm_campaign=free_checks_21&utm_content=size-chart-coverage) |
 
 ## Make a first export with a free Lite skill
 
@@ -101,7 +113,7 @@ Copy the relevant example job, replace its paths and choose a new output directo
 
 > Check stock.csv using SKU, Location and On hand (new). Report repeated pairs and blank quantities. Keep the original file intact.
 
-The scripts make no network requests and require no API keys. Your agent may have its own data handling settings. Keep sensitive input files outside public repositories. Review findings before any edits or imports. All nineteen tools are free to run on your own files. Please use synthetic examples when reporting issues.
+The scripts make no network requests and require no API keys. Your agent may have its own data handling settings. Keep sensitive input files outside public repositories. Review findings before any edits or imports. All 24 tools are free to run on your own files. Please use synthetic examples when reporting issues.
 
 ## Optional paid tools
 
@@ -115,7 +127,7 @@ The five original checks also work independently. If you want to act on a result
 
 ### More local workflows for editors and online shops
 
-These are separate, paid downloads from NeatTasks. Each includes a sample job you can run before using your own files. All 19 free tools above work independently.
+These are separate, paid downloads from NeatTasks. Each includes a sample job you can run before using your own files. All 24 free tools above work independently.
 
 | Paid skill | What it does | Store |
 | --- | --- | --- |
