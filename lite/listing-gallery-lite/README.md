@@ -25,3 +25,5 @@ Open the PNG at thumbnail size. Confirm that the title is readable and the edges
 Keep the free version if you need one titled 4:3 image. Consider the [paid workflow on Agensi](https://agensi.io/skills/product-listing-images-from-screenshots-and-photos?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=listing-gallery) if you need square and wide covers as well as three detail images.
 
 [More free tools](../../README.md) · [See the examples on NeatTasks](https://neattasks.pages.dev/skill-demos#gallery)
+
+[See how to isolate one missing product photo in a CSV](../../field-test/README.md#prepare-a-product-gallery) · Includes the original catalog, the export log and a one-row retry file.

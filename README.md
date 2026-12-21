@@ -6,6 +6,8 @@ Check SRT subtitles, Shopify inventory CSVs, product photos and video files befo
 
 ## Try one real job before you choose a tool
 
+Open the free browser examples directly. [Should two speakers overlap?](https://neattasks.pages.dev/srt-checker?utm_source=github&utm_medium=referral&utm_campaign=field_test&utm_content=voices#overlap-example) · [Which products are missing photos?](https://neattasks.pages.dev/product-image-maker?utm_source=github&utm_medium=referral&utm_campaign=field_test&utm_content=missing_photo#batch-example)
+
 **[Fix a six-second subtitle file](field-test/README.md#edit-subtitles)** · Compare the original with a corrected SRT. Find the line that still needs a human edit.
 
 **[Export two product galleries](field-test/README.md#prepare-a-product-gallery)** · Inspect all 12 results and find the missing photo in a three-row catalog.
