@@ -1,0 +1,32 @@
+{
+  "language": "de",
+  "episodes": 3,
+  "listed": 1,
+  "details": [
+    {
+      "episode": 1,
+      "title": "First light",
+      "status": "listed",
+      "languages": [
+        "de-de"
+      ],
+      "needs_review": 0
+    },
+    {
+      "episode": 2,
+      "title": "High tide",
+      "status": "missing",
+      "languages": [],
+      "needs_review": 0
+    },
+    {
+      "episode": 3,
+      "title": "Low sun",
+      "status": "other language",
+      "languages": [
+        "en"
+      ],
+      "needs_review": 0
+    }
+  ]
+}

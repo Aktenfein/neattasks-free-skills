@@ -1,0 +1,15 @@
+{
+  "duration_ms": 182000,
+  "cues": 2,
+  "overrun_count": 1,
+  "first_overrun_cue": 2,
+  "details": [
+    {
+      "cue": 2,
+      "timing_line": 6,
+      "end_ms": 184200,
+      "overrun_ms": 2200,
+      "starts_at_or_after_cut": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "recordings": 1,
+  "missing_count": 1,
+  "ignored_lines": [],
+  "details": [
+    {
+      "family": "GX",
+      "recording": "0042",
+      "distinct": 3,
+      "missing": [
+        "GX030042.MP4"
+      ],
+      "duplicates": []
+    }
+  ]
+}

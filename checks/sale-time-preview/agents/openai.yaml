@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sale Time Preview"
+  short_description: "Require an offset on both input times"
+  default_prompt: "Use $sale-time-preview to run this check locally and explain the results."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Size Chart Coverage"
+  short_description: "Compare exact product and size pairs"
+  default_prompt: "Use $size-chart-coverage to run this check locally and explain the results."

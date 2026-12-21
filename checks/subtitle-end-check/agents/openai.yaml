@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subtitle End Check"
+  short_description: "Read every cue, even in an unsorted SRT"
+  default_prompt: "Use $subtitle-end-check to run this check locally and explain the results."

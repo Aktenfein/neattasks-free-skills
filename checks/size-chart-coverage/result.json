@@ -1,0 +1,18 @@
+{
+  "offered": 4,
+  "matched": 3,
+  "missing": 1,
+  "details": [
+    {
+      "product": "TEE-01",
+      "offered": 4,
+      "matched": 3,
+      "missing": [
+        "L"
+      ],
+      "unused": [],
+      "duplicate_offers": [],
+      "duplicate_chart": []
+    }
+  ]
+}

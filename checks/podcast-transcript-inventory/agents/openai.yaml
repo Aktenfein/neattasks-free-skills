@@ -1,0 +1,4 @@
+interface:
+  display_name: "Podcast Transcript Inventory"
+  short_description: "Inventory episode titles and transcript language tags"
+  default_prompt: "Use $podcast-transcript-inventory to run this check locally and explain the results."

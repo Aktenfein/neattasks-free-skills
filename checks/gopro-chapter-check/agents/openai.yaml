@@ -1,0 +1,4 @@
+interface:
+  display_name: "GoPro Chapter Check"
+  short_description: "Separate recording numbers and naming families"
+  default_prompt: "Use $gopro-chapter-check to run this check locally and explain the results."
