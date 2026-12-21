@@ -4,6 +4,14 @@ Check SRT subtitles, Shopify inventory CSVs, product photos and video files befo
 
 [Video, audio, image and analytics checks](#ten-more-free-checks) · [All releases](https://github.com/Aktenfein/neattasks-free-skills/releases)
 
+## Try one real job before you choose a tool
+
+**[Fix a six-second subtitle file](field-test/README.md#edit-subtitles)** · Compare the original with a corrected SRT. Find the line that still needs a human edit.
+
+**[Export two product galleries](field-test/README.md#prepare-a-product-gallery)** · Inspect all 12 results and find the missing photo in a three-row catalog.
+
+We’re looking for two or three editors or shop owners to [try the examples and tell us what got in the way](https://github.com/Aktenfein/neattasks-free-skills/issues). The samples are free. The two optional full workflows are paid NeatTasks products.
+
 ## Five new checks for video, podcasts and shops
 
 Choose one ZIP and unpack it in its own folder. Open `SKILL.md` or run the included example with Python 3.10 or later. Each check prints JSON and works without an account. Optional full workflows are paid products by NeatTasks.

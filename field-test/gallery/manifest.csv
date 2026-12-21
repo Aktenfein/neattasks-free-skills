@@ -1,0 +1,4 @@
+﻿"record","sku","product","status","images","review","notes"
+"1","S-01","Morning Cream","ready","6","S-01/review.html",""
+"2","N-02","Eau de Parfum","ready","6","N-02/review.html",""
+"3","N-03","Travel Edition","check","0","","File error (ENOENT). Check image paths and permissions."

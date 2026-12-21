@@ -1,0 +1,24 @@
+{
+  "blocks": 4,
+  "flagged": [
+    {
+      "block": 2,
+      "start": 1.5,
+      "end": 2.95,
+      "issues": [
+        "overlap or out of order"
+      ]
+    },
+    {
+      "block": 3,
+      "start": 3.0,
+      "end": 4.0,
+      "issues": [
+        "long line",
+        "fast reading"
+      ]
+    }
+  ],
+  "max_cps": 20.0,
+  "line_limit": 42
+}

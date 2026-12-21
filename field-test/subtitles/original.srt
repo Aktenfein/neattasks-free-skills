@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:01,600
+Pick a color.
+
+2
+00:00:01,500 --> 00:00:02,950
+Check the grip.
+
+3
+00:00:03,000 --> 00:00:04,000
+This example is intentionally too long to read in one second.
+
+4
+00:00:04,200 --> 00:00:06,120
+Ready to go.
