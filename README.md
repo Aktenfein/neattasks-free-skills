@@ -39,7 +39,7 @@ These four additional tools work locally. Use a copy of your own media. No sign-
 | [Product Page Lite · Offline HTML preview](lite/product-page-lite/README.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/product-page-lite.zip) | Turn a local photo and copy into a standalone HTML preview. | Python 3.10+ | [Variants and stock states](https://agensi.io/skills/product-page-studio-build-a-responsive-store-landing-page?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=product-page) |
 | [Video Creator Lite · Trim MP4 by time](lite/video-creator-lite/README.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/video-creator-lite.zip) | Cut one SDR clip by start and end time. | Python 3.10+, FFmpeg 6+ | [Music, captions and four formats](https://agensi.io/skills/video-creator-studio-cut-clips-to-music-with-captions?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=video-creator) |
 | [Listing Gallery Lite · 4:3 product cover](lite/listing-gallery-lite/README.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/listing-gallery-lite.zip) | Make a titled 1600 × 1200 PNG from one photo. | Python 3.10+, Pillow 10.1+ | [Six images and a review page](https://agensi.io/skills/product-listing-images-from-screenshots-and-photos?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=listing-gallery) |
-| [Video Compressor Lite · MP4 size limit](lite/video-compressor-lite/README.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/video-compressor-lite.zip) | Check that a single-pass MP4 fits an upload cap. | Python 3.10+, FFmpeg 6+ | [Batch exports, size retries and comparison reports](https://agensi.io/skills/compress-video-to-a-target-file-size-in-mb?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=video-compressor) |
+| [Video Compressor Lite · MP4 size limit](lite/video-compressor-lite/README.md) | [ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-updates-v1.1.0/video-compressor-lite-1.1.0.zip) | Pick the audio track and check the MP4 against an upload limit. | Python 3.10+, FFmpeg 6+ | [Batch exports, size retries and comparison reports](https://agensi.io/skills/compress-video-to-a-target-file-size-in-mb?utm_source=github&utm_medium=referral&utm_campaign=lite&utm_content=video-compressor) |
 
 1. Download one ZIP and unpack it to a new folder. Read the included `SKILL.md` before running the script. You can also copy the folder containing that file to `~/.codex/skills/` without replacing an installed skill.
 2. Run `python --version` in a terminal. On Windows try `py -3` if needed. Video tools also require `ffmpeg -version` and `ffprobe -version` with H.264 and AAC encoding. Listing Gallery Lite uses Pillow with FreeType.
@@ -66,7 +66,7 @@ Choose **ZIP** for the tool you need. Extract it and open the included `SKILL.md
 
 | Skill source | Download | Input | Result | Requirements beyond Python |
 | --- | --- | --- | --- | --- |
-| [Subtitle Error Scanner · SRT validator](subtitle-error-scanner.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/subtitle-error-scanner-v1.0.0/subtitle-error-scanner.zip "Download Subtitle Error Scanner") | UTF-8 SRT | Cue numbers, overlaps and readability flags | None |
+| [Subtitle Error Scanner · SRT validator](subtitle-error-scanner.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-updates-v1.1.0/subtitle-error-scanner-1.1.0.zip "Download Subtitle Error Scanner") | UTF-8 SRT | Overlapping pairs in milliseconds, cue order and readability | None |
 | [Shopify CSV Health Check · Inventory by SKU](shopify-csv-health-check.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/shopify-csv-health-check-v1.0.0/shopify-csv-health-check.zip "Download Shopify CSV Health Check") | Stock counts by SKU and location | Source records for duplicate keys and suspect counts | None |
 | [Video Timestamp Planner · CSV cut list](video-timestamp-planner.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/video-timestamp-planner-v1.0.0/video-timestamp-planner.zip "Download Video Timestamp Planner") | Named clip ranges and duration | A cut list and overlap review | None |
 | [Video Resolution Checker · FPS and aspect ratio](video-resolution-checker.py) | [**ZIP**](https://github.com/Aktenfein/neattasks-free-skills/releases/download/video-resolution-checker-v1.0.0/video-resolution-checker.zip "Download Video Resolution Checker") | 1–300 video files | Dimensions, orientation, aspect ratio, codec and FPS | ffprobe |
@@ -100,13 +100,21 @@ python scripts/check.py sample review
 
 ## Try a sample in under a minute
 
-Download [Subtitle Error Scanner](https://github.com/Aktenfein/neattasks-free-skills/releases/download/subtitle-error-scanner-v1.0.0/subtitle-error-scanner.zip) and extract it. Open a terminal in the folder containing `subtitle-error-scanner/` and run the following command with Python 3.10 or later. On Windows, `py -3` also works.
+Download [Subtitle Error Scanner](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-updates-v1.1.0/subtitle-error-scanner-1.1.0.zip) and extract it. Open a terminal in the folder containing `subtitle-error-scanner/` and run the following command with Python 3.10 or later. On Windows, `py -3` also works.
 
 ```sh
 python subtitle-error-scanner/scripts/run.py subtitle-error-scanner/examples/job.json my-first-check
 ```
 
 Open `my-first-check/flags.csv`. The second subtitle starts at 2.1 s while the first one ends at 2.2 s. The scanner finds that overlap and flags the short reading time. Change the start to 2.2 s and the end to 4 s in a copy of the sample. Move the third cue later, then rerun with a fresh destination to check the difference.
+
+Version 1.1.0 also writes `overlaps.csv`. The two lines above overlap by 100 ms. To see why checking just the next line can miss a collision, run the second example.
+
+```sh
+python subtitle-error-scanner/scripts/run.py subtitle-error-scanner/examples/timing.json timing-review
+```
+
+Look for three pairs in `overlaps.csv` and one out-of-order block in `result.json`. Two cues that meet at the same instant are safe. Check simultaneous speakers before changing any timestamps.
 
 Two more examples that work with the included data:
 

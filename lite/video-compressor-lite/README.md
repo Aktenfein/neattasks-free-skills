@@ -8,7 +8,7 @@
 
 ![Does the exported MP4 actually fit? — sample input and actual export side by side](sample-result-v1.jpg)
 
-[Download the free ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/video-compressor-lite.zip) · [Read the skill instructions](SKILL.md) · [Inspect the script](scripts/run.py)
+[Download the free ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-updates-v1.1.0/video-compressor-lite-1.1.0.zip) · [Read the skill instructions](SKILL.md) · [Inspect the script](scripts/run.py)
 
 ## Try it on your own files
 
@@ -19,6 +19,17 @@ python scripts/run.py "input.mp4" small.mp4 --mb 2.5
 ```
 
 Confirm the file is at most 2,500,000 bytes and play it through. An overshoot stops the export. Try a higher limit or a shorter clip.
+
+## Which language did the export keep?
+
+Version 1.1.0 follows the single default audio track, even when it comes second. With several tracks and no clear default, the tool stops. Inspect the audio streams first. To choose the second audio stream explicitly, run the second command with a fresh output name.
+
+```sh
+ffprobe -v error -select_streams a -show_entries stream_tags=language:stream_disposition=default -of json "input.mp4"
+python scripts/run.py "input.mp4" chosen.mp4 --mb 5 --audio-track 2
+```
+
+Count only audio streams, starting at one. The MP4 contains at most one. Listen to the result since a language label can be wrong.
 
 ## When to stay with Lite
 
