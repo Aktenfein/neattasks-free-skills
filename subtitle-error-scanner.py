@@ -69,27 +69,53 @@ def blocks(name):
             yield k,a,b,lines[1:],None
         except ValueError as exc:
             yield k,None,None,[],str(exc)
+def timing(cues):
+    # Half-open intervals. Keep original block positions even when the file is unsorted.
+    active={}
+    pairs=[]
+    for start,end,block in sorted(cues,key=lambda x:(x[0],x[2])):
+        active={b:e for b,e in active.items() if e>start}
+        need(len(pairs)+len(active)<=50000,'More than 50000 overlapping pairs. Check the source timestamps.')
+        for other,stop in active.items():
+            pairs.append((other,block,start,min(stop,end),min(stop,end)-start))
+        active[block]=end
+    return pairs
+
 def main():
     cps=num(job.get('max_cps',20),1,100)
     width=integer(job.get('line_limit',42),8,200)
-    found=[]
-    end=0
+    checks={}
+    cues=[]
+    previous=None
+    backwards=[]
     count=0
     for k,a,b,lines,error in blocks(job['srt']):
         count+=1
         flags=[]
         if error:flags.append(error)
         else:
-            if a<end:flags.append('overlap or out of order')
-            end=max(b,end)
+            start,end=round(a*1000),round(b*1000)
+            if previous and start<previous[1]:
+                flags.append('out of order')
+                backwards.append({'block':k,'previous_block':previous[0]})
+            previous=(k,start)
+            cues.append((start,end,k))
             plain=[re.sub('<[^>]+>','',s).strip() for s in lines]
             if not ''.join(plain):flags.append('empty text')
             if len(plain)>2:flags.append('more than two lines')
             if max(map(len,plain))>width:flags.append('long line')
-            if len(' '.join(plain))/(b-a)>cps:flags.append('fast reading')
-        if flags:found.append(dict(block=k,start=a,end=b,issues=flags))
+            if 1000*len(' '.join(plain))>cps*(end-start):flags.append('fast reading')
+        checks[k]=dict(block=k,start=a,end=b,issues=flags)
+    pairs=timing(cues)
+    for first,second,_,_,_ in pairs:
+        for key in (first,second):
+            issues=checks[key]['issues']
+            if 'overlap' not in issues:issues.append('overlap')
+    found=[r for r in checks.values() if r['issues']]
+    report('overlaps.csv',['first_block','second_block','start_ms','end_ms','overlap_ms'],pairs)
     report('flags.csv',['block','start','end','issues'],[(r['block'],r['start'],r['end'],' | '.join(r['issues'])) for r in found])
-    return {'blocks':count,'flagged':found,'max_cps':cps,'line_limit':width}
+    return {'blocks':count,'flagged':found,'max_cps':cps,'line_limit':width,
+            'overlap_pairs':len(pairs),'out_of_order':backwards,'invalid_blocks':count-len(cues)}
 
 if __name__=="__main__":
     try: run()
