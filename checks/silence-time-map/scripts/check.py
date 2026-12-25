@@ -65,9 +65,14 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=TITLE)
     parser.add_argument('source',type=Path)
     parser.add_argument('output',type=Path,help='New folder')
+    parser.add_argument('--channels',action='store_true',help='Make left, right and shared stereo WAV labels')
     args=parser.parse_args()
     try:
         need(not args.output.exists(),'Choose a new output directory')
-        execute(args.source,args.output)
+        if args.channels:
+            from channels import review
+            review(local(args.source,'episode.wav'),args.output,probe,media,save)
+        else:
+            execute(args.source,args.output)
     except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,OverflowError,OSError,subprocess.TimeoutExpired,csv.Error) as err:
         parser.exit(2,'Check failed. '+str(err)+'\n')

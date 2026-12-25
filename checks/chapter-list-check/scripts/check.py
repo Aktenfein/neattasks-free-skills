@@ -43,7 +43,21 @@ def save(out,rows,note):
 
 
 TITLE='YouTube Chapter Timestamp Checker'
-def execute(folder,out):
+def duration_ms(raw):
+    """Whole seconds or a clock, with an optional millisecond part."""
+    need(re.fullmatch(r'(?:(?:[0-9]+:)?[0-9]+:[0-5][0-9]|[0-9]+)(?:\.[0-9]{1,3})?', raw),
+         'Use a duration in seconds, MM:SS or H:MM:SS with up to three decimals')
+    clock, _, fraction = raw.partition('.')
+    parts = [int(x) for x in clock.split(':')]
+    need(len(parts) != 3 or parts[1] < 60, 'Minutes in an hour clock must be under 60')
+    value = sum(v * 60**i for i, v in enumerate(reversed(parts))) * 1000 + int(fraction.ljust(3, '0'))
+    need(value > 0, 'Use a positive video duration')
+    return value
+
+def seconds_text(ms):
+    return f'{ms//1000}.{ms%1000:03d}'.rstrip('0').rstrip('.')
+
+def execute(folder,out,end_ms=None):
     lines=[x.strip() for x in read(local(folder,'chapters.txt')).splitlines() if x.strip()]
     need(lines,'Empty chapter list')
     rows=[]
@@ -57,15 +71,29 @@ def execute(folder,out):
         if i==0 and stamp!=0:issues.append('start at 00:00')
         if len(lines)<3:issues.append('need 3 chapters')
         if i and stamp-rows[-1]['seconds']<10:issues.append('gap under 10s' if stamp>rows[-1]['seconds'] else 'check order')
+        if end_ms is not None:
+            left = end_ms - stamp * 1000
+            if left <= 0:
+                issues.append('start at or beyond video end')
+            elif i == len(lines)-1 and left < 10000:
+                issues.append(f'last chapter lasts {seconds_text(left)}s (minimum 10s)')
         rows.append(dict(status='CHECK' if issues else 'OK',time=match[1],title=match[2],seconds=stamp,note=', '.join(issues) or 'clear'))
-    save(out,rows,f"{len(rows)} chapters · {sum(r['status']=='CHECK' for r in rows)} flagged")
+    summary=f"{len(rows)} chapters · {sum(r['status']=='CHECK' for r in rows)} flagged"
+    if end_ms is not None:
+        summary+=f' · Video length {seconds_text(end_ms)}s'
+        if left > 0:
+            summary+=f' · Final entry to end {seconds_text(left)}s'
+        for row in rows:
+            row['remaining_ms']=end_ms - row['seconds'] * 1000
+    save(out,rows,summary)
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=TITLE)
     parser.add_argument('source',type=Path)
     parser.add_argument('output',type=Path,help='New folder')
+    parser.add_argument('--duration',help='Total video length in seconds, MM:SS or H:MM:SS, e.g. 01:08.500')
     args=parser.parse_args()
     try:
         need(not args.output.exists(),'Choose a new output directory')
-        execute(args.source,args.output)
+        execute(args.source,args.output,duration_ms(args.duration) if args.duration is not None else None)
     except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,OverflowError,OSError,subprocess.TimeoutExpired,csv.Error) as err:
         parser.exit(2,'Check failed. '+str(err)+'\n')

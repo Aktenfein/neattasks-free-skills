@@ -1,6 +1,6 @@
 ---
 name: chapter-list-check
-description: "Check pasted chapters for timing problems before publishing. See the first bad gap, the start time and the chapter count. Use this when asked to check my YouTube chapter timings."
+description: "Check a local YouTube chapter list for short gaps, incorrect ordering, the start time and chapter count. With a supplied video duration, check the last chapter and out-of-range timestamps."
 ---
 
 # YouTube Chapter Timestamp Checker
@@ -30,6 +30,19 @@ Open index.html locally, inspect review.csv for handoff and results.json for exa
 
 First cut starts at 00:08, less than ten seconds after the intro.
 
+## Check the final chapter
+
+Use the running time of the finished edit. If the total duration is unknown, use the original command and say that the last chapter remains unchecked. Never infer the duration from the last marker.
+
+Copy [this three-line list](examples/boundary.txt) to a fresh folder as chapters.txt. From the skill directory, run the following commands with that folder as input.
+
+    python scripts/check.py input review30 --duration 00:30
+    python scripts/check.py input review31 --duration 31
+
+At 30 seconds the 00:21 entry leaves only 9 seconds. At 31 it leaves exactly 10 and passes. Review the real cut before regrouping a short section. Keep the titles and times unchanged unless the editor requests a change.
+
+Accept positive seconds, MM:SS or H:MM:SS with up to three decimal places, such as 29.999. The optional remaining_ms column measures time from each start to the video end. A zero or negative value flags a start at or beyond the end. Earlier gaps are still checked against the next marker.
+
 ## Limits
 
-Cannot verify the last chapter length or channel eligibility.
+This local check reads a chapter list and the duration you supply. It cannot verify channel eligibility or guarantee that YouTube will display chapters.

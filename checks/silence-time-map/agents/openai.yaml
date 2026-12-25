@@ -1,4 +1,4 @@
 interface:
   display_name: "Audio Silence Map"
-  short_description: "Detect quiet passages with FFmpeg"
+  short_description: "Map quiet WAV channels to Audacity labels"
   default_prompt: "Use $silence-time-map to find pauses longer than half a second."

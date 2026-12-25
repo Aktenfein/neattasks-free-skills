@@ -1,4 +1,4 @@
 interface:
   display_name: "YouTube Chapter Timestamp Checker"
-  short_description: "Test the zero start"
+  short_description: "Check YouTube chapter starts, gaps and final length"
   default_prompt: "Use $chapter-list-check to check my YouTube chapter timings."
