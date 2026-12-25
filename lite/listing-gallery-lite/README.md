@@ -8,7 +8,9 @@
 
 ![A 1600 × 1200 cover from a single photo — sample input and actual export side by side](sample-result-v1.jpg)
 
-[Download the free ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/listing-gallery-lite.zip) · [Read the skill instructions](SKILL.md) · [Inspect the script](scripts/run.py)
+[Download the free ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-checks-2026-12-25/listing-gallery-lite-1.1.0.zip) · [Read the skill instructions](SKILL.md) · [Inspect the script](scripts/run.py)
+
+With version 1.1.0, add `--trim-alpha` when a transparent PNG has uneven empty margins. The tool centers the visible object and keeps faint shadows. For photos, keep the default settings.
 
 ## Try it on your own files
 
