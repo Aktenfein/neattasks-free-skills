@@ -14,7 +14,15 @@ The video ends at six seconds. Open the [original SRT](subtitles/original.srt) a
 | 3 | 4.000 s | 4.000 s | The viewer has one second to read 61 characters. An editor needs to shorten the line or give it more time. |
 | 4 | 6.120 s | 6.000 s | The original caption ran past the cut. |
 
-The free [Subtitle Error Scanner](../subtitle-error-scanner.py) flags the overlap and the fast line in its [report](subtitles/scan.json). The paid Caption Repair Kit uses the supplied clip length to check the ending too. We reviewed the proposed edits before saving a separate copy. All four lines keep their wording. If speakers intentionally talk over each other, keep the overlap.
+The free [Subtitle Error Scanner](../subtitle-error-scanner.py) flags cues 1, 2 and 3. Open the [scan report](subtitles/scan.json) and the [overlap pair](subtitles/overlaps.csv) together.
+
+| Cues | Shared time | What to listen for |
+| --- | --- | --- |
+| 1 + 2 | 1.500–1.600 s (100 ms) | If the first voice stops as the second begins, end cue 1 at 1.500 s. Leave cue 2 in sync. If both speakers are audible, keep the overlap. |
+
+Run `python subtitle-error-scanner.py field-test/subtitles/job.json fresh-scan` from the repository root. Compare `fresh-scan/result.json` with the report above. Run the same check on the repaired copy and only cue 3 should remain flagged.
+
+The paid Caption Repair Kit uses the supplied clip length to check the ending too. We reviewed the proposed edits before saving a separate copy. All four lines keep their wording. If speakers intentionally talk over each other, keep the overlap.
 
 **Compare the files** · [Original](subtitles/original.srt) · [Repaired copy](subtitles/repaired.srt) · [Change log](subtitles/changes.json) · [Interactive comparison and $6 option](https://neattasks.pages.dev/skill-demos?utm_source=github&utm_medium=referral&utm_campaign=field_test&utm_content=subtitle#captions)
 
