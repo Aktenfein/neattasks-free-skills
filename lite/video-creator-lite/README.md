@@ -8,7 +8,7 @@
 
 ![Trim a 15-second video to a three-second clip — sample input and actual export side by side](sample-result-v1.jpg)
 
-[Download the free ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/video-creator-lite.zip) · [Read the skill instructions](SKILL.md) · [Inspect the script](scripts/run.py)
+[Download the free ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/video-creator-lite-v1.1.0/video-creator-lite-1.1.0.zip) · [Read the skill instructions](SKILL.md) · [Inspect the script](scripts/run.py)
 
 ## Try it on your own files
 
@@ -19,6 +19,19 @@ python scripts/run.py "input.mp4" trim.mp4 --start 1.25 --end 4.25
 ```
 
 Play the first and last second. Check that the cut and sound match your intended moment.
+
+## Choose the right soundtrack in 1.1.0
+
+A recording may put a commentary track first. List the audio tracks before cutting. For example, if the original sound is track 2, use the second command to keep it.
+
+```sh
+python scripts/run.py "input.mkv" --list-audio
+python scripts/run.py "input.mkv" original.mp4 --start 1.25 --end 4.25 --audio-track 2
+```
+
+Numbers start at 1 and count audio tracks only. With several tracks, the tool uses the unique default unless you choose another. If there is no clear default, it asks you to choose before export. Check the language in a player because source labels can be wrong.
+
+[Previous 1.0 ZIP for older projects](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/video-creator-lite.zip)
 
 ## When to stay with Lite
 
