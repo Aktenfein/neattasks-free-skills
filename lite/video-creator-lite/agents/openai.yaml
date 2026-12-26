@@ -1,4 +1,4 @@
 interface:
   display_name: "Video Creator Lite"
-  short_description: "Trim one SDR video to a start and end time and verify the expo"
-  default_prompt: "Use $video-creator-lite with my local files and show me what to check."
+  short_description: "Trim a clip and verify the chosen audio track"
+  default_prompt: "Use $video-creator-lite to trim my local video and tell me which audio track was kept."
