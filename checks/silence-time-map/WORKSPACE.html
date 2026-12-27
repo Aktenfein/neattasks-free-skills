@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Silence Timeline · NeatTasks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171923;background:#f6f5f2;font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+main,nav{max-width:1220px;margin:auto;padding:0 4%}header{background:#171923;color:white}nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{height:70px;justify-content:space-between}nav b{font-size:22px;letter-spacing:-.9px}nav b span{color:#ff8460}nav small{letter-spacing:.08em;font-size:12px}
+h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.055em;line-height:1.04;margin:12px 0}h2{font-size:22px;letter-spacing:-.03em;margin:6px 0 12px}
+#intro{max-width:870px;margin:0 0 26px;color:#434556;font-size:18px}main{padding-top:34px;padding-bottom:50px}
+label,.label{display:block;font-size:14px;font-weight:600;min-width:0;overflow-wrap:anywhere}input,select,textarea,button{font:inherit;max-width:100%;border:1px solid #c6c7d0;padding:10px 12px;background:white;color:#1b1b2b;border-radius:7px}input,select,textarea{width:100%;min-width:0;margin:6px 0 12px;font-weight:400;font-size:16px}input[type=checkbox]{width:auto;margin-left:12px}textarea,pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{cursor:pointer;font-size:15px;font-weight:600}button:hover{border-color:#5657da;background:#efeffe}button:disabled{opacity:.55;cursor:default}
+.primary,.primary:hover{color:white;background:#443ac0;border-color:#443ac0}.bar{margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:16px}
+.card{background:white;border:1px solid #e0dfe4;border-radius:15px;padding:22px;margin:0 0 16px;min-width:0;overflow:auto}
+summary{cursor:pointer;font-weight:650}details{border-left:3px solid #e2dff4;padding:9px 0 5px 15px;margin-bottom:10px}details[open]>summary{margin-bottom:10px}
+#msg{padding:14px 18px;font-weight:600;background:#e8e7fc;color:#302889;border-radius:8px;overflow-wrap:anywhere;margin-bottom:18px}
+#msg.err{background:#ffe5d9;color:#922c11}#mode,.tag{font-weight:700;font-size:12px;letter-spacing:.10em;color:#4841ad;text-transform:uppercase}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:12px 13px;border-bottom:1px solid #e5e4ea;white-space:pre-wrap;overflow-wrap:anywhere;min-width:90px;max-width:480px;vertical-align:top}th{background:#eeedf6;color:#413c6b}
+tr:nth-child(even){background:#faf9fd}.muted,footer{font-size:14px;color:#555768;overflow-wrap:anywhere}
+p{margin:8px 0 14px}canvas,video,audio{width:100%;max-height:405px;object-fit:contain}video{background:#181723}
+canvas{background:repeating-conic-gradient(#ededf0 0 25%,#fff 0 50%) 0/24px 24px}footer{margin-top:24px}
+@media(max-width:670px){nav small{font-size:10px}.card{padding:15px}main{padding-top:20px}button{font-size:14px}.grid{gap:4px}details{padding-left:9px}}
+@media print{header,button,input,textarea,.bar,footer{display:none}.card{border:none;overflow:visible;padding:0}td,th{min-width:0;font-size:11px}tr{break-inside:avoid}body{background:white}}
+</style>
+<header><nav><b>NeatTasks<span>.</span></b><small>OFFLINE &nbsp; / &nbsp; 1.2.0</small></nav></header>
+<main><div id="mode">Listening room</div><h1>Silence Timeline</h1><p id="intro"></p><div id="app"></div><div role="status" id="msg" hidden></div><div id="results"></div>
+<footer>Local session only. Your files stay on this device. Save your work before closing. Review exports before sharing.</footer></main>
+<script>
+'use strict';
+const cfg={"id":"silence-time-map","opt":"","goal":"Find shared pauses across channels and listen to a selected boundary."},k=cfg.id, get=id=>document.getElementById(id), app=get('app'),res=get('results'),msg=get('msg')
+get('intro').textContent=cfg.goal
+function el(t,p,text,cls){let a=document.createElement(t);if(text!=null)a.textContent=String(text);if(cls)a.className=cls;if(p)p.append(a);return a}
+function card(p,title){let v=el('section',p,null,'card');if(title)el('h2',v,title);return v}
+function note(p,t){return el('p',p,t,'muted')}
+function check(ok,why){if(!ok)throw Error(why)}
+function status(t,bad=false){msg.textContent=t;msg.hidden=!t;msg.className=bad?'err':''}
+let epoch=0
+function clear(){epoch++;res.replaceChildren();status('')}
+function err(e){clear();status(e.message||String(e),true)}
+function btn(p,t,act,primary=false){let a=el('button',p,t,primary?'primary':'');a.type='button';a.onclick=async()=>{try{await act()}catch(e){err(e)}};return a}
+function field(p,label,id,val,type='text'){let a=el('label',p,label),f=el(type==='area'?'textarea':'input',a);if(type!=='area')f.type=type;if(id)f.id=id;if(type==='number')f.step='any';if(type==='checkbox')f.checked=!!val;else if(val!=null)f.value=val;return f}
+function pick(p,text,id,ext,multi=false){let f=field(p,text,id,null,'file');f.accept=ext;f.multiple=multi;return f}
+function chosen(f){check(f.files.length,'Select a file for '+f.parentNode.firstChild.nodeValue+'.');return f.files[0]}
+async function read(f){let a=chosen(f);check(a.size>0&&a.size<=16000000,'Choose a non-empty UTF-8 file up to 16 MB.');return new TextDecoder('utf-8',{fatal:true}).decode(await a.arrayBuffer())}
+function save(name,data,type='application/json'){let a=el('a');let u=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function csv(rows){return '\ufeff'+rows.map(row=>row.map(v=>{let s=String(v??'');if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')+'\r\n'}
+function report(cols,rows,label='Review',p=res){
+ let a=card(p,label),bar=el('div',a,null,'bar');let find=field(bar,'Filter rows',null,'','search');let count=el('b',bar)
+ let table=el('table',a),tr=el('tr',el('thead',table));cols.forEach(c=>el('th',tr,c));let body=el('tbody',table),filtered
+ function paint(){let q=find.value.toLowerCase();filtered=q?rows.filter(r=>r.join(' ').toLowerCase().includes(q)):rows;count.textContent=filtered.length+' rows'+(filtered.length>150?' · first 150 shown':'');body.replaceChildren();for(let row of filtered.slice(0,150)){let line=el('tr',body);row.forEach(v=>el('td',line,v??''))}}
+ btn(bar,'Save filtered CSV',()=>save(k+'-review.csv',csv([cols,...filtered]),'text/csv;charset=utf-8'));find.oninput=paint;paint()
+}
+function grid(p){return el('div',p,null,'grid')}
+function bar(p){return el('div',p,null,'bar')}
+function finite(v){return String(v).trim()!==''&&Number.isFinite(Number(v))}
+function changed(){clear()}
+app.addEventListener('input',()=>changed())
+const p=card(app,'Inspect a local excerpt'),f=pick(p,'Audio excerpt up to 25 MB','source','.wav,.mp3,.m4a,.flac'),floor=field(p,'Quiet threshold in dBFS','floor',-45,'number')
+note(p,'Choose a short mono or stereo file. The browser decodes at its own sample rate. Measurements use 50 ms RMS windows. Use the original tool for source-rate checks.')
+let ctx,node
+function stop(){if(node){try{node.stop()}catch{}node=null}}
+changed=()=>{stop();clear()}
+function db(r){return 20*Math.log10(Math.max(r,1e-8))}
+btn(p,'Analyze audio',async()=>{
+ clear();stop();let n=epoch;let file=chosen(f);check(file.size<=25000000&&floor.value&&+floor.value<0&&+floor.value>=-100,'Check file size and threshold (−100 to −1).')
+ ctx=ctx||new AudioContext()
+ let b=await ctx.decodeAudioData(await file.arrayBuffer());if(epoch!==n)return
+ check(b.duration>0&&b.duration<=300&&b.numberOfChannels<=2,'Choose up to five minutes of mono or stereo audio.')
+ let l=b.getChannelData(0),r=b.getChannelData(b.numberOfChannels-1),rate=b.sampleRate,block=Math.round(rate*.05),rows=[],quiet=[],q=null,peak=-Infinity,worst=0
+ for(let i=0;i<b.length;i+=block){
+ let a=0,c=0,m=0,len=Math.min(b.length-i,block)
+ for(let j=i;j<i+len;j++){a+=l[j]*l[j];c+=r[j]*r[j];m+=((l[j]+r[j])/2)**2}
+ let levels=[a,c,m].map(x=>db(Math.sqrt(x/len))),max=Math.max(...levels.slice(0,2)),lost=db(Math.sqrt((a+c)/(2*len)))-levels[2]
+ if(max>=+floor.value&&lost>peak){peak=lost;worst=i/rate}
+ if(max<+floor.value&&q===null)q=i/rate
+ if(max>=+floor.value&&q!==null){quiet.push([q,i/rate]);q=null}
+ rows.push([(i/rate).toFixed(3),...levels.map(x=>x.toFixed(1)),lost.toFixed(1)])
+ }
+ if(q!==null)quiet.push([q,b.duration])
+ let boundary=[l,r].slice(0,b.numberOfChannels).map(x=>Math.abs(x[0]-x.at(-1)).toFixed(5))
+ status('Boundary step '+boundary.join(' / ')+' · '+quiet.length+' quiet ranges · '+(peak===-Infinity?'No active windows':'Largest mono drop '+peak.toFixed(1)+' dB at '+worst.toFixed(3)+' s')+' · '+rate+' Hz')
+ let panel=card(res,'Audition'),start=field(panel,'Start in seconds','at',k==='silence-time-map'&&quiet.length?Math.max(0,quiet[0][0]-.25):Math.max(0,worst-.25),'number')
+ let actions=bar(panel)
+ async function play(mode){
+ stop();await ctx.resume();if(epoch!==n)return
+ let t=+start.value;check(t>=0&&t<b.duration,'Choose a position within the clip.')
+ let z=ctx.createBufferSource(),g=ctx.createGain();node=z;g.gain.value=.5;g.connect(ctx.destination)
+ z.buffer=b
+ if(mode==='mono'){let mix=ctx.createGain();mix.channelCountMode='explicit';mix.channelCount=1;z.connect(mix);mix.connect(g)}else z.connect(g)
+ if(mode==='join'){z.loop=true;let window=Math.min(.65,b.duration/2);z.start(0,b.duration-window,2*window)}else z.start(0,t,Math.min(b.duration-t,2))
+ }
+ for(let [s,m] of [['Original','original'],['Mono','mono'],['Across join','join']])btn(actions,s,()=>play(m))
+ btn(actions,'Stop',stop)
+ if(quiet.length)report(['From s','To s','Length s'],quiet.map(([s,t])=>[s.toFixed(3),t.toFixed(3),(t-s).toFixed(3)]),'Quiet on all channels')
+ report(['Second','Left dBFS',b.numberOfChannels===1?'Mono copy':'Right dBFS','Mono dBFS','Mono drop dB'],rows,'Window measurements')
+},true)
+
+</script></html>

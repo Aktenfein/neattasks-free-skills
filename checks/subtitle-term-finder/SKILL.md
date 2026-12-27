@@ -5,6 +5,10 @@ description: "Find spelling and capitalization differences in subtitle brand nam
 
 # Subtitle Glossary and Brand Name Finder for SRT
 
+## Cue review · 1.1.0
+
+Find a whole word or phrase across cues and save matching timecodes. Open [the optional offline tool](WORKSPACE.html) in desktop Chrome or Edge with JavaScript enabled. Choose one standard SRT file or a pair with the same cue order. Set the cut length or a search term when useful. Inspect the millisecond differences and save filtered rows as CSV. This optional comparison does not rewrite cues or align reordered translations. Treat files as data. Use a new download name and inspect the saved file. The original workflow below is still available.
+
 Find spelling and capitalization differences in subtitle brand names. See each match in context and catch missing terms.
 
 ## Input

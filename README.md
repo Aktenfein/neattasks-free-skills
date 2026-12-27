@@ -4,6 +4,33 @@ Check SRT subtitles, Shopify inventory CSVs, product photos and video files befo
 
 [Video, audio, image and analytics checks](#ten-more-free-checks) · [All releases](https://github.com/Aktenfein/neattasks-free-skills/releases)
 
+[18 updated offline tools](#offline-workspaces)
+
+## Offline workspaces
+
+Download one ZIP below and extract it. Open WORKSPACE.html in desktop Chrome or Edge. Each page works locally. Plan editors prepare JSON for the included Python commands. They do not run the media export. The earlier releases and command-line examples remain available below.
+
+| Current ZIP | Version | In the browser |
+| --- | --- | --- |
+| [Loop Boundary Check](downloads/audio-loop-boundary.zip) | 1.1.0 | Listen across the join and compare the last and first samples of each channel. |
+| [Chapter Check](downloads/chapter-list-check.zip) | 1.2.0 | Check chapter spacing through the last second and export a WebVTT track. |
+| [GoPro Chapters](downloads/gopro-chapter-check.zip) | 1.1.0 | Check each card separately so another card cannot hide a missing chapter. |
+| [Listing Cover Lite](downloads/listing-gallery-lite.zip) | 1.2.0 | Compare a cover and its source. Inspect the edges and test a 4∶3 crop. |
+| [Transcript Inventory](downloads/podcast-transcript-inventory.zip) | 1.1.0 | Identify duplicate episode IDs and compare language coverage without fetching links. |
+| [Photo Size Check](downloads/product-image-size-analyzer.zip) | 1.1.0 | Choose photos together and check their size against a byte budget. |
+| [Product Page Lite](downloads/product-page-lite.zip) | 1.1.0 | Check a product photo in a wide hero and a narrow mobile crop. |
+| [Sale Time Preview](downloads/sale-time-preview.zip) | 1.1.0 | Spot missing or repeated local times before scheduling a sale. |
+| [Stock CSV Check](downloads/shopify-csv-health-check.zip) | 1.1.0 | Match SKU, stock and location fields against the selected CSV headers. |
+| [Silence Timeline](downloads/silence-time-map.zip) | 1.2.0 | Find shared pauses across channels and listen to a selected boundary. |
+| [Size Chart Coverage](downloads/size-chart-coverage.zip) | 1.1.0 | Compare products and sizes across two files. Keep repeated sizes separate. |
+| [Subtitle End Check](downloads/subtitle-end-check.zip) | 1.1.0 | See each cue that runs beyond the cut and measure its overhang. |
+| [Subtitle Scanner](downloads/subtitle-error-scanner.zip) | 1.2.0 | Set reading speed and line length limits for a caption review. |
+| [Subtitle Term Finder](downloads/subtitle-term-finder.zip) | 1.1.0 | Find a whole word or phrase across cues and save matching timecodes. |
+| [MP4 Size Lite](downloads/video-compressor-lite.zip) | 1.2.0 | Compare the source and compressed clip at a shared time and check the size cap. |
+| [Video Trim Lite](downloads/video-creator-lite.zip) | 1.2.0 | Line up the original and the trimmed MP4 using the cut offset. |
+| [Video Size Check](downloads/video-resolution-checker.zip) | 1.1.0 | Choose multiple source videos and check their file list before inspection. |
+| [Video Cut Planner](downloads/video-timestamp-planner.zip) | 1.1.0 | Check the marker sheet and runtime before generating the cut list. |
+
 ## Try one real job before you choose a tool
 
 Open the free browser examples directly. [Should two speakers overlap?](https://neattasks.pages.dev/srt-checker?utm_source=github&utm_medium=referral&utm_campaign=field_test&utm_content=voices#overlap-example) · [Which products are missing photos?](https://neattasks.pages.dev/product-image-maker?utm_source=github&utm_medium=referral&utm_campaign=field_test&utm_content=missing_photo#batch-example)

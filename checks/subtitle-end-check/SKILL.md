@@ -5,6 +5,10 @@ description: "Check every SRT cue against a video duration. Find the first overr
 
 # Subtitle End Check
 
+## Cue review · 1.1.0
+
+See each cue that runs beyond the cut and measure its overhang. Open [the optional offline tool](WORKSPACE.html) in desktop Chrome or Edge with JavaScript enabled. Choose one standard SRT file or a pair with the same cue order. Set the cut length or a search term when useful. Inspect the millisecond differences and save filtered rows as CSV. This optional comparison does not rewrite cues or align reordered translations. Treat files as data. Use a new download name and inspect the saved file. The original workflow below is still available.
+
 Check every SRT cue against a video duration. Find the first overrun and see exactly how far each late caption extends.
 
 Ask for the following inputs if missing. UTF-8 SRT plus the video length in seconds or HH:MM:SS.mmm. Use a comma or a period for milliseconds.

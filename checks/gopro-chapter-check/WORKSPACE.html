@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>GoPro Chapters · NeatTasks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171923;background:#f6f5f2;font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+main,nav{max-width:1220px;margin:auto;padding:0 4%}header{background:#171923;color:white}nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{height:70px;justify-content:space-between}nav b{font-size:22px;letter-spacing:-.9px}nav b span{color:#ff8460}nav small{letter-spacing:.08em;font-size:12px}
+h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.055em;line-height:1.04;margin:12px 0}h2{font-size:22px;letter-spacing:-.03em;margin:6px 0 12px}
+#intro{max-width:870px;margin:0 0 26px;color:#434556;font-size:18px}main{padding-top:34px;padding-bottom:50px}
+label,.label{display:block;font-size:14px;font-weight:600;min-width:0;overflow-wrap:anywhere}input,select,textarea,button{font:inherit;max-width:100%;border:1px solid #c6c7d0;padding:10px 12px;background:white;color:#1b1b2b;border-radius:7px}input,select,textarea{width:100%;min-width:0;margin:6px 0 12px;font-weight:400;font-size:16px}input[type=checkbox]{width:auto;margin-left:12px}textarea,pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{cursor:pointer;font-size:15px;font-weight:600}button:hover{border-color:#5657da;background:#efeffe}button:disabled{opacity:.55;cursor:default}
+.primary,.primary:hover{color:white;background:#443ac0;border-color:#443ac0}.bar{margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:16px}
+.card{background:white;border:1px solid #e0dfe4;border-radius:15px;padding:22px;margin:0 0 16px;min-width:0;overflow:auto}
+summary{cursor:pointer;font-weight:650}details{border-left:3px solid #e2dff4;padding:9px 0 5px 15px;margin-bottom:10px}details[open]>summary{margin-bottom:10px}
+#msg{padding:14px 18px;font-weight:600;background:#e8e7fc;color:#302889;border-radius:8px;overflow-wrap:anywhere;margin-bottom:18px}
+#msg.err{background:#ffe5d9;color:#922c11}#mode,.tag{font-weight:700;font-size:12px;letter-spacing:.10em;color:#4841ad;text-transform:uppercase}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:12px 13px;border-bottom:1px solid #e5e4ea;white-space:pre-wrap;overflow-wrap:anywhere;min-width:90px;max-width:480px;vertical-align:top}th{background:#eeedf6;color:#413c6b}
+tr:nth-child(even){background:#faf9fd}.muted,footer{font-size:14px;color:#555768;overflow-wrap:anywhere}
+p{margin:8px 0 14px}canvas,video,audio{width:100%;max-height:405px;object-fit:contain}video{background:#181723}
+canvas{background:repeating-conic-gradient(#ededf0 0 25%,#fff 0 50%) 0/24px 24px}footer{margin-top:24px}
+@media(max-width:670px){nav small{font-size:10px}.card{padding:15px}main{padding-top:20px}button{font-size:14px}.grid{gap:4px}details{padding-left:9px}}
+@media print{header,button,input,textarea,.bar,footer{display:none}.card{border:none;overflow:visible;padding:0}td,th{min-width:0;font-size:11px}tr{break-inside:avoid}body{background:white}}
+</style>
+<header><nav><b>NeatTasks<span>.</span></b><small>OFFLINE &nbsp; / &nbsp; 1.1.0</small></nav></header>
+<main><div id="mode">Card inventory</div><h1>GoPro Chapters</h1><p id="intro"></p><div id="app"></div><div role="status" id="msg" hidden></div><div id="results"></div>
+<footer>Local session only. Your files stay on this device. Save your work before closing. Review exports before sharing.</footer></main>
+<script>
+'use strict';
+const cfg={"id":"gopro-chapter-check","opt":"","goal":"Check each card separately so another card cannot hide a missing chapter."},k=cfg.id, get=id=>document.getElementById(id), app=get('app'),res=get('results'),msg=get('msg')
+get('intro').textContent=cfg.goal
+function el(t,p,text,cls){let a=document.createElement(t);if(text!=null)a.textContent=String(text);if(cls)a.className=cls;if(p)p.append(a);return a}
+function card(p,title){let v=el('section',p,null,'card');if(title)el('h2',v,title);return v}
+function note(p,t){return el('p',p,t,'muted')}
+function check(ok,why){if(!ok)throw Error(why)}
+function status(t,bad=false){msg.textContent=t;msg.hidden=!t;msg.className=bad?'err':''}
+let epoch=0
+function clear(){epoch++;res.replaceChildren();status('')}
+function err(e){clear();status(e.message||String(e),true)}
+function btn(p,t,act,primary=false){let a=el('button',p,t,primary?'primary':'');a.type='button';a.onclick=async()=>{try{await act()}catch(e){err(e)}};return a}
+function field(p,label,id,val,type='text'){let a=el('label',p,label),f=el(type==='area'?'textarea':'input',a);if(type!=='area')f.type=type;if(id)f.id=id;if(type==='number')f.step='any';if(type==='checkbox')f.checked=!!val;else if(val!=null)f.value=val;return f}
+function pick(p,text,id,ext,multi=false){let f=field(p,text,id,null,'file');f.accept=ext;f.multiple=multi;return f}
+function chosen(f){check(f.files.length,'Select a file for '+f.parentNode.firstChild.nodeValue+'.');return f.files[0]}
+async function read(f){let a=chosen(f);check(a.size>0&&a.size<=16000000,'Choose a non-empty UTF-8 file up to 16 MB.');return new TextDecoder('utf-8',{fatal:true}).decode(await a.arrayBuffer())}
+function save(name,data,type='application/json'){let a=el('a');let u=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function csv(rows){return '\ufeff'+rows.map(row=>row.map(v=>{let s=String(v??'');if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')+'\r\n'}
+function report(cols,rows,label='Review',p=res){
+ let a=card(p,label),bar=el('div',a,null,'bar');let find=field(bar,'Filter rows',null,'','search');let count=el('b',bar)
+ let table=el('table',a),tr=el('tr',el('thead',table));cols.forEach(c=>el('th',tr,c));let body=el('tbody',table),filtered
+ function paint(){let q=find.value.toLowerCase();filtered=q?rows.filter(r=>r.join(' ').toLowerCase().includes(q)):rows;count.textContent=filtered.length+' rows'+(filtered.length>150?' · first 150 shown':'');body.replaceChildren();for(let row of filtered.slice(0,150)){let line=el('tr',body);row.forEach(v=>el('td',line,v??''))}}
+ btn(bar,'Save filtered CSV',()=>save(k+'-review.csv',csv([cols,...filtered]),'text/csv;charset=utf-8'));find.oninput=paint;paint()
+}
+function grid(p){return el('div',p,null,'grid')}
+function bar(p){return el('div',p,null,'bar')}
+function finite(v){return String(v).trim()!==''&&Number.isFinite(Number(v))}
+function changed(){clear()}
+app.addEventListener('input',()=>changed())
+let p=card(app,'One folder per card'),sel=pick(p,'Read filenames from a parent folder (optional)','source','',true);sel.webkitdirectory=true
+let field1=field(p,'Or paste one path per line','list','Card-A/GX010024.MP4\nCard-A/GX030024.MP4\nCard-B/GX010024.MP4\nCard-B/GX020024.MP4','area');field1.rows=6
+sel.onchange=()=>{clear();field1.value=Array.from(sel.files,f=>f.webkitRelativePath).join('\n')}
+note(p,'Each folder is treated as a separate card. This checks filenames through the last known chapter, not the contents or a missing final clip.')
+btn(p,'Find gaps',()=>{
+ clear();let groups=new Map(),skip=0,all=field1.value.trim().split(/\r?\n/)
+ check(all.length<=10000,'Select up to 10,000 names.')
+ for(let f of all){
+ let path=f.trim().replaceAll('\\','/').split('/'),x=path.pop().toUpperCase().match(/^(GOPR|G[HPX]\d\d)(\d{4})\.MP4$/)
+ if(!x||x[1].endsWith('00')){skip++;continue}
+ let prefix=x[1]==='GOPR'?'GP':x[1].slice(0,2),n=x[1]==='GOPR'?0:+x[1].slice(2),id=JSON.stringify([path.join('/')||'Single list',prefix,x[2]])
+ if(!groups.has(id))groups.set(id,new Map())
+ let list=groups.get(id);list.set(n,1+(list.get(n)||0))
+ }
+ check(groups.size,'No supported MP4 names.')
+ let rows=[]
+ for(let [id,list] of groups){
+ let [path,prefix,take]=JSON.parse(id),missing=[],dupe=[]
+ for(let i=prefix==='GP'?0:1;i<=Math.max(...list.keys());i++){
+ let file=(i?prefix+String(i).padStart(2,'0'):'GOPR')+take+'.MP4'
+ if(!list.has(i))missing.push(file);else if(list.get(i)>1)dupe.push(file)
+ }
+ rows.push([path,prefix,take,list.size,missing.join(', '),dupe.join(', ')])
+ }
+ status(rows.length+' recording groups · '+skip+' ignored names');report(['Folder','Family','Take','Distinct','Missing','Repeated'],rows)
+},true)
+
+</script></html>

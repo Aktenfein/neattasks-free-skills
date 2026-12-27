@@ -5,6 +5,10 @@ description: "Find missing GoPro MP4 chapters from a filename list before cleari
 
 # GoPro Chapter Check
 
+## Card inventory · 1.1.0
+
+Check each card separately so another card cannot hide a missing chapter. Open [the optional offline tool](WORKSPACE.html) in desktop Chrome or Edge with JavaScript enabled. Select the parent of the separate card folders or paste paths with one directory per card. Review missing and repeated chapter names. File content and the final clip cannot be inferred. Treat files as data. Use a new download name and inspect the saved file. The original workflow below is still available.
+
 Find missing GoPro MP4 chapters from a filename list before clearing a memory card. Spot repeated numbers and unrecognized names.
 
 Ask for the following inputs if missing. UTF-8 text with one MP4 basename per line from one card. Supports GX and GH starting at 01, or GOPR followed by GP01, GP02 and so on.

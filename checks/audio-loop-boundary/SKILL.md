@@ -5,6 +5,10 @@ description: "Measure the volume step between the last and first samples in each
 
 # WAV Loop Boundary Checker
 
+## Listening room · 1.1.0
+
+Listen across the join and compare the last and first samples of each channel. Open [the optional offline tool](WORKSPACE.html) in desktop Chrome or Edge with JavaScript enabled. Open a short local mono or stereo excerpt. Compare audio across the join, listen in mono, and export the window table. The browser may resample the audio. Check the original file with the included command for final measurements. Treat files as data. Use a new download name and inspect the saved file. The original workflow below is still available.
+
 Measure the volume step between the last and first samples in each channel of a WAV loop.
 
 ## Input

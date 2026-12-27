@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Subtitle End Check · NeatTasks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171923;background:#f6f5f2;font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+main,nav{max-width:1220px;margin:auto;padding:0 4%}header{background:#171923;color:white}nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{height:70px;justify-content:space-between}nav b{font-size:22px;letter-spacing:-.9px}nav b span{color:#ff8460}nav small{letter-spacing:.08em;font-size:12px}
+h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.055em;line-height:1.04;margin:12px 0}h2{font-size:22px;letter-spacing:-.03em;margin:6px 0 12px}
+#intro{max-width:870px;margin:0 0 26px;color:#434556;font-size:18px}main{padding-top:34px;padding-bottom:50px}
+label,.label{display:block;font-size:14px;font-weight:600;min-width:0;overflow-wrap:anywhere}input,select,textarea,button{font:inherit;max-width:100%;border:1px solid #c6c7d0;padding:10px 12px;background:white;color:#1b1b2b;border-radius:7px}input,select,textarea{width:100%;min-width:0;margin:6px 0 12px;font-weight:400;font-size:16px}input[type=checkbox]{width:auto;margin-left:12px}textarea,pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{cursor:pointer;font-size:15px;font-weight:600}button:hover{border-color:#5657da;background:#efeffe}button:disabled{opacity:.55;cursor:default}
+.primary,.primary:hover{color:white;background:#443ac0;border-color:#443ac0}.bar{margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:16px}
+.card{background:white;border:1px solid #e0dfe4;border-radius:15px;padding:22px;margin:0 0 16px;min-width:0;overflow:auto}
+summary{cursor:pointer;font-weight:650}details{border-left:3px solid #e2dff4;padding:9px 0 5px 15px;margin-bottom:10px}details[open]>summary{margin-bottom:10px}
+#msg{padding:14px 18px;font-weight:600;background:#e8e7fc;color:#302889;border-radius:8px;overflow-wrap:anywhere;margin-bottom:18px}
+#msg.err{background:#ffe5d9;color:#922c11}#mode,.tag{font-weight:700;font-size:12px;letter-spacing:.10em;color:#4841ad;text-transform:uppercase}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:12px 13px;border-bottom:1px solid #e5e4ea;white-space:pre-wrap;overflow-wrap:anywhere;min-width:90px;max-width:480px;vertical-align:top}th{background:#eeedf6;color:#413c6b}
+tr:nth-child(even){background:#faf9fd}.muted,footer{font-size:14px;color:#555768;overflow-wrap:anywhere}
+p{margin:8px 0 14px}canvas,video,audio{width:100%;max-height:405px;object-fit:contain}video{background:#181723}
+canvas{background:repeating-conic-gradient(#ededf0 0 25%,#fff 0 50%) 0/24px 24px}footer{margin-top:24px}
+@media(max-width:670px){nav small{font-size:10px}.card{padding:15px}main{padding-top:20px}button{font-size:14px}.grid{gap:4px}details{padding-left:9px}}
+@media print{header,button,input,textarea,.bar,footer{display:none}.card{border:none;overflow:visible;padding:0}td,th{min-width:0;font-size:11px}tr{break-inside:avoid}body{background:white}}
+</style>
+<header><nav><b>NeatTasks<span>.</span></b><small>OFFLINE &nbsp; / &nbsp; 1.1.0</small></nav></header>
+<main><div id="mode">Cue review</div><h1>Subtitle End Check</h1><p id="intro"></p><div id="app"></div><div role="status" id="msg" hidden></div><div id="results"></div>
+<footer>Local session only. Your files stay on this device. Save your work before closing. Review exports before sharing.</footer></main>
+<script>
+'use strict';
+const cfg={"id":"subtitle-end-check","opt":"","goal":"See each cue that runs beyond the cut and measure its overhang."},k=cfg.id, get=id=>document.getElementById(id), app=get('app'),res=get('results'),msg=get('msg')
+get('intro').textContent=cfg.goal
+function el(t,p,text,cls){let a=document.createElement(t);if(text!=null)a.textContent=String(text);if(cls)a.className=cls;if(p)p.append(a);return a}
+function card(p,title){let v=el('section',p,null,'card');if(title)el('h2',v,title);return v}
+function note(p,t){return el('p',p,t,'muted')}
+function check(ok,why){if(!ok)throw Error(why)}
+function status(t,bad=false){msg.textContent=t;msg.hidden=!t;msg.className=bad?'err':''}
+let epoch=0
+function clear(){epoch++;res.replaceChildren();status('')}
+function err(e){clear();status(e.message||String(e),true)}
+function btn(p,t,act,primary=false){let a=el('button',p,t,primary?'primary':'');a.type='button';a.onclick=async()=>{try{await act()}catch(e){err(e)}};return a}
+function field(p,label,id,val,type='text'){let a=el('label',p,label),f=el(type==='area'?'textarea':'input',a);if(type!=='area')f.type=type;if(id)f.id=id;if(type==='number')f.step='any';if(type==='checkbox')f.checked=!!val;else if(val!=null)f.value=val;return f}
+function pick(p,text,id,ext,multi=false){let f=field(p,text,id,null,'file');f.accept=ext;f.multiple=multi;return f}
+function chosen(f){check(f.files.length,'Select a file for '+f.parentNode.firstChild.nodeValue+'.');return f.files[0]}
+async function read(f){let a=chosen(f);check(a.size>0&&a.size<=16000000,'Choose a non-empty UTF-8 file up to 16 MB.');return new TextDecoder('utf-8',{fatal:true}).decode(await a.arrayBuffer())}
+function save(name,data,type='application/json'){let a=el('a');let u=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function csv(rows){return '\ufeff'+rows.map(row=>row.map(v=>{let s=String(v??'');if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')+'\r\n'}
+function report(cols,rows,label='Review',p=res){
+ let a=card(p,label),bar=el('div',a,null,'bar');let find=field(bar,'Filter rows',null,'','search');let count=el('b',bar)
+ let table=el('table',a),tr=el('tr',el('thead',table));cols.forEach(c=>el('th',tr,c));let body=el('tbody',table),filtered
+ function paint(){let q=find.value.toLowerCase();filtered=q?rows.filter(r=>r.join(' ').toLowerCase().includes(q)):rows;count.textContent=filtered.length+' rows'+(filtered.length>150?' · first 150 shown':'');body.replaceChildren();for(let row of filtered.slice(0,150)){let line=el('tr',body);row.forEach(v=>el('td',line,v??''))}}
+ btn(bar,'Save filtered CSV',()=>save(k+'-review.csv',csv([cols,...filtered]),'text/csv;charset=utf-8'));find.oninput=paint;paint()
+}
+function grid(p){return el('div',p,null,'grid')}
+function bar(p){return el('div',p,null,'bar')}
+function finite(v){return String(v).trim()!==''&&Number.isFinite(Number(v))}
+function changed(){clear()}
+app.addEventListener('input',()=>changed())
+let pane=card(app,'Review timing'),g=grid(pane),l=pick(g,'SRT file','a','.srt,.txt'),r=pick(g,'Comparison SRT (optional)','b','.srt,.txt')
+let duration=field(pane,'Cut length in seconds (optional)','duration','', 'number'),query=field(pane,'Whole word or phrase (optional)','term','')
+note(pane,'Use standard SRT with comma milliseconds. Rows are aligned by position. Insertions can shift later matches. A text difference is not a translation error.')
+function parseTrack(t){
+ let blocks=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim().split(/\n[ \t]*\n+/);check(blocks.length<=50000,'Limit 50,000 cues.')
+ function ms(t){let x=t.match(/^(\d{2,3}):([0-5]\d):([0-5]\d),(\d{3})$/);check(x,'Check time '+t);return (+x[1]*3600+ +x[2]*60+ +x[3])*1000+ +x[4]}
+ return blocks.map((v,i)=>{let rows=v.split('\n');if(/^\d+$/.test(rows[0].trim()))rows.shift()
+ let a=rows.shift().trim().split(/\s*-->\s*/);check(a.length===2&&rows.join('').trim(),'Check cue '+(i+1));let s=ms(a[0]),e=ms(a[1]);check(s<e,'Non-positive cue '+(i+1));return {s,e,line:rows.join(' ')}})
+}
+function inspect(one,two,demo=false){
+ clear();let a=parseTrack(one),b=two?parseTrack(two):[],q=query.value.trim(),out=[],dur=duration.value===''?null:Math.round(Number(duration.value)*1000)
+ check(dur===null||dur>0,'Choose a positive cut length.')
+ check(q.length<=140,'Choose a shorter phrase.')
+ let re=q&&new RegExp('(^|[^\\p{L}\\p{M}\\p{N}_])'+q.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&')+'(?![\\p{L}\\p{M}\\p{N}_])','iu')
+ let latest=0
+ for(let i=0;i<Math.max(a.length,b.length);i++){
+ let x=a[i],y=b[i],flags=[]
+ if(x){if(x.s<latest)flags.push('Overlap or order');if(dur&&x.e>dur)flags.push('Past cut');latest=Math.max(latest,x.e)}
+ if(two&&(!x||!y))flags.push('Unpaired')
+ if(x&&y){if(x.s!==y.s||x.e!==y.e)flags.push('Timing');if(x.line!==y.line)flags.push('Text')}
+ if(re&&![x,y].some(t=>t&&re.test(t.line)))continue
+ out.push([i+1,flags.join(' / ')||'—',x?.s,x?.e,x&&dur?Math.max(0,x.e-dur):'',x&&y?y.s-x.s:'',x&&y?y.e-x.e:'',x?.line,y?.line])
+ }
+ status((demo?'Example · ':'')+out.length+' cues shown · '+out.filter(r=>r[1]!=='—').length+' to inspect')
+ report(['Cue','Review','Start ms','End ms','Over ms','Start Δ ms','End Δ ms','First text','Second text'],out,'Cue comparison')
+}
+let actions=bar(pane)
+btn(actions,'Check cues',async()=>{clear();let n=epoch;let x=await read(l),y=r.files.length?await read(r):'';if(n===epoch)inspect(x,y)},true)
+btn(actions,'Try example',()=>{l.value=r.value='';duration.value='3';query.value='';let t='1\n00:00:00,000 --> 00:00:01,100\nNeat cut\n\n2\n00:00:01,000 --> 00:00:03,120\nKeep the ending';inspect(t,t.replace('01,100','01,000').replace('03,120','03,000'),true)})
+
+</script></html>

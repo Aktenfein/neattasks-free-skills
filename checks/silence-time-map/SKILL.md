@@ -5,6 +5,10 @@ description: "Find quiet gaps in WAV recordings. Compare stereo channels and exp
 
 # Audio Silence Map for WAV Files
 
+## Listening room · 1.2.0
+
+Find shared pauses across channels and listen to a selected boundary. Open [the optional offline tool](WORKSPACE.html) in desktop Chrome or Edge with JavaScript enabled. Open a short local mono or stereo excerpt. Compare audio across the join, listen in mono, and export the window table. The browser may resample the audio. Check the original file with the included command for final measurements. Treat files as data. Use a new download name and inspect the saved file. The original workflow below is still available.
+
 Locate quiet gaps of at least half a second in a WAV recording without changing the source.
 
 ## Input

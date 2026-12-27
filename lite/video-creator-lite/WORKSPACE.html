@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Video Trim Lite · NeatTasks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171923;background:#f6f5f2;font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+main,nav{max-width:1220px;margin:auto;padding:0 4%}header{background:#171923;color:white}nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{height:70px;justify-content:space-between}nav b{font-size:22px;letter-spacing:-.9px}nav b span{color:#ff8460}nav small{letter-spacing:.08em;font-size:12px}
+h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.055em;line-height:1.04;margin:12px 0}h2{font-size:22px;letter-spacing:-.03em;margin:6px 0 12px}
+#intro{max-width:870px;margin:0 0 26px;color:#434556;font-size:18px}main{padding-top:34px;padding-bottom:50px}
+label,.label{display:block;font-size:14px;font-weight:600;min-width:0;overflow-wrap:anywhere}input,select,textarea,button{font:inherit;max-width:100%;border:1px solid #c6c7d0;padding:10px 12px;background:white;color:#1b1b2b;border-radius:7px}input,select,textarea{width:100%;min-width:0;margin:6px 0 12px;font-weight:400;font-size:16px}input[type=checkbox]{width:auto;margin-left:12px}textarea,pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button{cursor:pointer;font-size:15px;font-weight:600}button:hover{border-color:#5657da;background:#efeffe}button:disabled{opacity:.55;cursor:default}
+.primary,.primary:hover{color:white;background:#443ac0;border-color:#443ac0}.bar{margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:16px}
+.card{background:white;border:1px solid #e0dfe4;border-radius:15px;padding:22px;margin:0 0 16px;min-width:0;overflow:auto}
+summary{cursor:pointer;font-weight:650}details{border-left:3px solid #e2dff4;padding:9px 0 5px 15px;margin-bottom:10px}details[open]>summary{margin-bottom:10px}
+#msg{padding:14px 18px;font-weight:600;background:#e8e7fc;color:#302889;border-radius:8px;overflow-wrap:anywhere;margin-bottom:18px}
+#msg.err{background:#ffe5d9;color:#922c11}#mode,.tag{font-weight:700;font-size:12px;letter-spacing:.10em;color:#4841ad;text-transform:uppercase}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:12px 13px;border-bottom:1px solid #e5e4ea;white-space:pre-wrap;overflow-wrap:anywhere;min-width:90px;max-width:480px;vertical-align:top}th{background:#eeedf6;color:#413c6b}
+tr:nth-child(even){background:#faf9fd}.muted,footer{font-size:14px;color:#555768;overflow-wrap:anywhere}
+p{margin:8px 0 14px}canvas,video,audio{width:100%;max-height:405px;object-fit:contain}video{background:#181723}
+canvas{background:repeating-conic-gradient(#ededf0 0 25%,#fff 0 50%) 0/24px 24px}footer{margin-top:24px}
+@media(max-width:670px){nav small{font-size:10px}.card{padding:15px}main{padding-top:20px}button{font-size:14px}.grid{gap:4px}details{padding-left:9px}}
+@media print{header,button,input,textarea,.bar,footer{display:none}.card{border:none;overflow:visible;padding:0}td,th{min-width:0;font-size:11px}tr{break-inside:avoid}body{background:white}}
+</style>
+<header><nav><b>NeatTasks<span>.</span></b><small>OFFLINE &nbsp; / &nbsp; 1.2.0</small></nav></header>
+<main><div id="mode">Cut comparison</div><h1>Video Trim Lite</h1><p id="intro"></p><div id="app"></div><div role="status" id="msg" hidden></div><div id="results"></div>
+<footer>Local session only. Your files stay on this device. Save your work before closing. Review exports before sharing.</footer></main>
+<script>
+'use strict';
+const cfg={"id":"video-creator-lite","opt":"0","goal":"Line up the original and the trimmed MP4 using the cut offset."},k=cfg.id, get=id=>document.getElementById(id), app=get('app'),res=get('results'),msg=get('msg')
+get('intro').textContent=cfg.goal
+function el(t,p,text,cls){let a=document.createElement(t);if(text!=null)a.textContent=String(text);if(cls)a.className=cls;if(p)p.append(a);return a}
+function card(p,title){let v=el('section',p,null,'card');if(title)el('h2',v,title);return v}
+function note(p,t){return el('p',p,t,'muted')}
+function check(ok,why){if(!ok)throw Error(why)}
+function status(t,bad=false){msg.textContent=t;msg.hidden=!t;msg.className=bad?'err':''}
+let epoch=0
+function clear(){epoch++;res.replaceChildren();status('')}
+function err(e){clear();status(e.message||String(e),true)}
+function btn(p,t,act,primary=false){let a=el('button',p,t,primary?'primary':'');a.type='button';a.onclick=async()=>{try{await act()}catch(e){err(e)}};return a}
+function field(p,label,id,val,type='text'){let a=el('label',p,label),f=el(type==='area'?'textarea':'input',a);if(type!=='area')f.type=type;if(id)f.id=id;if(type==='number')f.step='any';if(type==='checkbox')f.checked=!!val;else if(val!=null)f.value=val;return f}
+function pick(p,text,id,ext,multi=false){let f=field(p,text,id,null,'file');f.accept=ext;f.multiple=multi;return f}
+function chosen(f){check(f.files.length,'Select a file for '+f.parentNode.firstChild.nodeValue+'.');return f.files[0]}
+async function read(f){let a=chosen(f);check(a.size>0&&a.size<=16000000,'Choose a non-empty UTF-8 file up to 16 MB.');return new TextDecoder('utf-8',{fatal:true}).decode(await a.arrayBuffer())}
+function save(name,data,type='application/json'){let a=el('a');let u=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function csv(rows){return '\ufeff'+rows.map(row=>row.map(v=>{let s=String(v??'');if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')+'\r\n'}
+function report(cols,rows,label='Review',p=res){
+ let a=card(p,label),bar=el('div',a,null,'bar');let find=field(bar,'Filter rows',null,'','search');let count=el('b',bar)
+ let table=el('table',a),tr=el('tr',el('thead',table));cols.forEach(c=>el('th',tr,c));let body=el('tbody',table),filtered
+ function paint(){let q=find.value.toLowerCase();filtered=q?rows.filter(r=>r.join(' ').toLowerCase().includes(q)):rows;count.textContent=filtered.length+' rows'+(filtered.length>150?' · first 150 shown':'');body.replaceChildren();for(let row of filtered.slice(0,150)){let line=el('tr',body);row.forEach(v=>el('td',line,v??''))}}
+ btn(bar,'Save filtered CSV',()=>save(k+'-review.csv',csv([cols,...filtered]),'text/csv;charset=utf-8'));find.oninput=paint;paint()
+}
+function grid(p){return el('div',p,null,'grid')}
+function bar(p){return el('div',p,null,'bar')}
+function finite(v){return String(v).trim()!==''&&Number.isFinite(Number(v))}
+function changed(){clear()}
+app.addEventListener('input',()=>changed())
+let a=card(app,'Match the same moment'),g=grid(a),left=pick(g,'Original clip','a','video/*'),right=pick(g,'Exported clip','b','video/*')
+let at=grid(a),offset=field(at,'Start of edit in original (s)','offset',0,'number'),limit=field(at,'Optional file cap (decimal MB)','cap',+cfg.opt||'','number')
+note(a,'Use local videos supported by this browser. Matching uses the displayed player time. For frame-accurate or audio stream checks use the included command-line tool.')
+let urls=[]
+function release(){for(let u of urls)URL.revokeObjectURL(u);urls=[]}
+changed=()=>{clear();release()}
+function load(f){
+ let v=el('video'),entry=chosen(f);v.controls=true;v.preload='auto'
+ let u=URL.createObjectURL(entry);urls.push(u)
+ return new Promise((ok,no)=>{v.onloadedmetadata=()=>ok(v);v.onerror=()=>no(Error('Choose a video supported by the browser.'));v.src=u})
+}
+btn(a,'Compare clips',async()=>{
+ clear();release();let n=epoch;let x=+offset.value
+ check(offset.value&&x>=0&&(!limit.value||+limit.value>0),'Check the offset and size cap.')
+ let [l,r]=await Promise.all([load(left),load(right)])
+ if(n!==epoch)return
+ let end=Math.min(l.duration-x,r.duration)
+ check(Number.isFinite(end)&&end>0&&l.videoWidth&&r.videoWidth,'No overlapping playable video.')
+ let pane=card(res,'Playback'),g=grid(pane);g.append(l,r)
+ let slider=field(pane,'Shared timeline in seconds','cursor',0,'range');slider.max=Math.max(0,end-.001);slider.step='0.001';slider.min=0;slider.value=0
+ let display=el('b',pane)
+ function seek(){l.pause();r.pause();l.currentTime=x+ +slider.value;r.currentTime=+slider.value;display.textContent='Original '+l.currentTime.toFixed(3)+' s   /   Export '+r.currentTime.toFixed(3)+' s'}
+ slider.oninput=seek;seek()
+ let mark=field(pane,'Review note at the selected time','note',''),notes=[],log=el('div',pane)
+ let row=bar(pane)
+ btn(row,'Match export playhead',()=>{slider.value=Math.min(r.currentTime,+slider.max);seek()})
+ btn(row,'Add note',()=>{if(!mark.value.trim())return;seek();notes.push([l.currentTime.toFixed(3),r.currentTime.toFixed(3),mark.value.trim()]);el('p',log,notes.at(-1).join(' · '));mark.value=''})
+ btn(row,'Save notes',()=>save(k+'-notes.csv',csv([['Original s','Export s','Note'],...notes]),'text/csv'))
+ let mb=chosen(right).size/1e6
+ status('Shared duration '+end.toFixed(3)+' s · Export '+mb.toFixed(4)+' MB'+(limit.value?(mb<=+limit.value?' · Within size cap':' · Over size cap'):'')+(r.duration>l.duration-x+.05?' · Check the extra tail':''))
+ report(['File','Width','Height','Seconds','Bytes'],[l,r].map((v,i)=>[chosen(i?right:left).name,v.videoWidth,v.videoHeight,v.duration.toFixed(3),chosen(i?right:left).size]))
+},true)
+
+</script></html>

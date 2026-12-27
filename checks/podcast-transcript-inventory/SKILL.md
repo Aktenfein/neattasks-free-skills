@@ -5,6 +5,10 @@ description: "Check a saved podcast RSS feed for transcript links by language. S
 
 # Podcast Transcript Inventory
 
+## Episode review · 1.1.0
+
+Identify duplicate episode IDs and compare language coverage without fetching links. Open [the optional offline tool](WORKSPACE.html) in desktop Chrome or Edge with JavaScript enabled. Select a local RSS XML file and set a language. Inspect repeated episode identifiers and missing transcript tags. The tool does not check remote files. Treat files as data. Use a new download name and inspect the saved file. The original workflow below is still available.
+
 Check a saved podcast RSS feed for transcript links by language. Separate missing transcripts from links that need a language or format check.
 
 Ask for the following inputs if missing. One local UTF-8 RSS 2.0 export with the Podcast Index namespace and a language tag. A base language such as de matches de-DE. A regional request such as de-AT is exact.
