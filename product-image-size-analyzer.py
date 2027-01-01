@@ -49,17 +49,51 @@ def run():
     save('result.json',data)
     print(out/'result.json')
 from PIL import Image
+def geometry(w,h,tw,th):
+    # Decide using integers. Never hide a small cut by rounding it to zero.
+    delta=w*th-h*tw
+    side='left and right' if delta>0 else 'top and bottom' if delta<0 else 'none'
+    edge=abs(delta)/(2*(th if delta>0 else tw))
+    loss=100*abs(delta)/max(w*th,h*tw)
+    return dict(crop_edges=side,source_px_per_edge=round(edge,6),
+                area_lost_pct=round(loss,6),scale=round(max(tw/w,th/h),8),
+                needs_upscale=tw>w or th>h)
+
+def cover_report(data, target, metadata):
+    """Measure centered object-fit: cover in oriented source coordinates."""
+    need(isinstance(target,dict) and set(target)=={'width','height'},
+         'Use cover with just width and height in pixels')
+    tw=integer(target['width'],1,30000)
+    th=integer(target['height'],1,30000)
+    checks=[]
+    for r in data:
+        w,h=r['width'],r['height']
+        sw,sh,tag=metadata[r['file']]
+        normal=geometry(w,h,tw,th)
+        stored=geometry(sw,sh,tw,th)
+        checks.append(dict(file=r['file'],width=w,height=h,target_width=tw,target_height=th,
+                           **normal,exif_orientation=tag,stored_width=sw,stored_height=sh,
+                           framing_changes=normal!=stored,
+                           **{'if_ignored_'+key:value for key,value in stored.items()}))
+    report('cover.csv',checks[0].keys(),[r.values() for r in checks])
+    return dict(width=tw,height=th,cropped=sum(r['crop_edges']!='none' for r in checks),
+                upscaled=sum(r['needs_upscale'] for r in checks),
+                framing_changes=sum(r['framing_changes'] for r in checks),images=checks)
+
 def main():
     files=job['images']
     need(isinstance(files,list) and 1<=len(files)<=500,'Provide 1 to 500 images')
     data=[]
+    metadata={}
     limit=integer(job.get('limit_kb',250),1,100000)
     short=integer(job.get('short_side',800),1,30000)
     for f in files:
         p=source(f)
         with Image.open(p) as im:
             w,h=im.size
-            if im.getexif().get(274) in (5,6,7,8):w,h=h,w
+            tag=im.getexif().get(274)
+            metadata[f]=(w,h,tag if type(tag) is int and 1<=tag<=8 else None)
+            if tag in (5,6,7,8):w,h=h,w
             fmt=im.format
         with Image.open(p) as im:im.verify()
         n=p.stat().st_size
@@ -68,8 +102,11 @@ def main():
         if min(w,h)<short:reasons.append('small dimensions')
         data.append(dict(file=f,width=w,height=h,format=fmt,bytes=n,review=' / '.join(reasons)))
     data.sort(key=lambda r:r['bytes'],reverse=True)
+    result={'images':data,'bytes':sum(r['bytes'] for r in data),'review_count':sum(bool(r['review']) for r in data)}
+    if 'cover' in job:
+        result['cover']=cover_report(data,job['cover'],metadata)
     report('images.csv',data[0].keys(),[r.values() for r in data])
-    return {'images':data,'bytes':sum(r['bytes'] for r in data),'review_count':sum(bool(r['review']) for r in data)}
+    return result
 
 if __name__=="__main__":
     try: run()

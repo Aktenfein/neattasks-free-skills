@@ -17,7 +17,7 @@ Download one ZIP below and extract it. Open WORKSPACE.html in desktop Chrome or 
 | [GoPro Chapters](downloads/gopro-chapter-check.zip) | 1.1.0 | Check each card separately so another card cannot hide a missing chapter. |
 | [Listing Cover Lite](downloads/listing-gallery-lite.zip) | 1.2.0 | Compare a cover and its source. Inspect the edges and test a 4∶3 crop. |
 | [Transcript Inventory](downloads/podcast-transcript-inventory.zip) | 1.1.0 | Identify duplicate episode IDs and compare language coverage without fetching links. |
-| [Photo Size Check](downloads/product-image-size-analyzer.zip) | 1.1.0 | Choose photos together and check their size against a byte budget. |
+| [Photo Size Check](downloads/product-image-size-analyzer.zip) | 1.2.0 | Preview a centered store tile. Check crop loss and enlargement with and without EXIF rotation in cover.csv. |
 | [Product Page Lite](downloads/product-page-lite.zip) | 1.1.0 | Check a product photo in a wide hero and a narrow mobile crop. |
 | [Sale Time Preview](downloads/sale-time-preview.zip) | 1.1.0 | Spot missing or repeated local times before scheduling a sale. |
 | [Stock CSV Check](downloads/shopify-csv-health-check.zip) | 1.1.0 | Match SKU, stock and location fields against the selected CSV headers. |
