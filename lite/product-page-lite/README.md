@@ -8,9 +8,13 @@
 
 ![Review a product page offline — sample input and actual export side by side](sample-result-v1.jpg)
 
-[Download the free ZIP](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/product-page-lite.zip) · [Read the skill instructions](SKILL.md) · [Inspect the script](scripts/run.py)
+[Current ZIP 1.2.0](../../downloads/product-page-lite.zip) · [Earlier ZIP 1.0.0](https://github.com/Aktenfein/neattasks-free-skills/releases/download/free-lite-v1.0.0/product-page-lite.zip) · [Read the skill instructions](SKILL.md) · [Inspect the script](scripts/run.py)
 
-## Try it on your own files
+## Make a page without Python
+
+Extract the current ZIP. Open WORKSPACE.html in desktop Chrome or Edge, choose your first photo, enter your own name for the product and description, then select **Check and save HTML**. The first image is checked in your browser and embedded with its metadata. Save under a fresh filename and inspect the page offline.
+
+## Use the Python command
 
 You need Python 3.10+. Unzip the download, open a terminal in the folder containing `SKILL.md` and use a copy of your own image. Replace the sample input path and pick a fresh output name. The sample media is illustrative and is not included in the ZIP.
 

@@ -22,13 +22,13 @@ canvas{background:repeating-conic-gradient(#ededf0 0 25%,#fff 0 50%) 0/24px 24px
 @media(max-width:670px){nav small{font-size:10px}.card{padding:15px}main{padding-top:20px}button{font-size:14px}.grid{gap:4px}details{padding-left:9px}}
 @media print{header,button,input,textarea,.bar,footer{display:none}.card{border:none;overflow:visible;padding:0}td,th{min-width:0;font-size:11px}tr{break-inside:avoid}body{background:white}}
 </style>
-<header><nav><b>NeatTasks<span>.</span></b><small>OFFLINE &nbsp; / &nbsp; 1.1.0</small></nav></header>
+<header><nav><b>NeatTasks<span>.</span></b><small>OFFLINE &nbsp; / &nbsp; 1.2.0</small></nav></header>
 <main><div id="mode">Crop preview</div><h1>Product Page Lite</h1><p id="intro"></p><div id="app"></div><div role="status" id="msg" hidden></div><div id="results"></div>
 <footer>Local session only. Your files stay on this device. Save your work before closing. Review exports before sharing.</footer></main>
 <script>
 'use strict';
 const cfg={"id":"product-page-lite","opt":"16,9","goal":"Check a product photo in a wide hero and a narrow mobile crop."},k=cfg.id, get=id=>document.getElementById(id), app=get('app'),res=get('results'),msg=get('msg')
-get('intro').textContent=cfg.goal
+get('intro').textContent='Turn a local photo and your copy into a standalone HTML preview. Check optional crops before you share it.'
 function el(t,p,text,cls){let a=document.createElement(t);if(text!=null)a.textContent=String(text);if(cls)a.className=cls;if(p)p.append(a);return a}
 function card(p,title){let v=el('section',p,null,'card');if(title)el('h2',v,title);return v}
 function note(p,t){return el('p',p,t,'muted')}
@@ -82,4 +82,37 @@ btn(a,'Show crop',async()=>{
  report(['File','Width','Height','Area lost','Retained px','PPI','Clear margins L / T / R / B'],results.map(v=>v.row))
 },true)
 
+const pagePanel=card(app,'Make an offline page')
+note(pagePanel,'Choose the first image above. This page embeds the original photo and its metadata. The comparison image and crop stay out of the page.')
+const productName=field(pagePanel,'Product name','product',''),productText=field(pagePanel,'Description','description','','area')
+function literal(s){
+ return s.trim().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#x27;")
+}
+btn(pagePanel,'Check and save HTML',async()=>{
+ clear()
+ const ticket=epoch,file=chosen(left),title=literal(productName.value),copy=literal(productText.value)
+ check(title&&copy,'Enter a product name and description.')
+ check(file.size>0&&file.size<=12000000,'Choose a photo up to 12 MB for the page.')
+ const suffix=file.name.split('.').pop().toLowerCase()
+ check(['jpg','jpeg','png','webp'].includes(suffix),'Choose a JPEG, PNG or WebP.')
+ const mime='image/'+(suffix==='jpg'?'jpeg':suffix)
+ const src=await new Promise((ok,fail)=>{
+  const reader=new FileReader()
+  reader.onload=()=>ok(reader.result)
+  reader.onerror=()=>fail(Error('The selected photo could not be read.'))
+  reader.readAsDataURL(file.slice(0,file.size,mime))
+ })
+ if(ticket!==epoch)return
+ const photo=new Image()
+ photo.src=src
+ try{await photo.decode()}catch{if(ticket===epoch)throw Error('This photo could not be decoded. Choose a fresh export.');return}
+ if(ticket!==epoch)return
+ check(photo.naturalWidth&&photo.naturalHeight,'The first photo has no visible size.')
+ const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>'+title+'</title>\n'+
+ '<style>*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#232521;font:18px/1.5 system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:center;max-width:1300px;min-height:100vh;margin:auto}img{display:block;width:100%;max-height:90vh;object-fit:contain}section{padding:9%;overflow-wrap:anywhere}h1{font:normal clamp(48px,6vw,92px)/1 Georgia;letter-spacing:-.05em;margin:.4em 0}small{font-size:12px;letter-spacing:.14em}</style>\n'+
+ '<main><img alt="'+title+'" src="'+src+'"><section><small>PRODUCT PREVIEW</small><h1>'+title+'</h1><p>'+copy+'</p></section></main></html>'
+ save('product-preview.html',html,'text/html;charset=utf-8')
+ status('Photo decoded. Open the downloaded page and review it offline before sharing.')
+},true)
+note(pagePanel,'JPEG, PNG or WebP up to 12 MB. Save as a new file. No price or checkout is added.')
 </script></html>
