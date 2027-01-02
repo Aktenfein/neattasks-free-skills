@@ -56,6 +56,27 @@ def seconds(v):
 def stamp(t):
     m,s=divmod(round(t*1000),60000)
     return f'{m//60:02}:{m%60:02}:{s//1000:02},{s%1000:03}'
+def combine(cuts, mode):
+    need(mode in ('overlap', 'touching'), 'merge must be overlap or touching')
+    groups = []
+    markers = []
+    total = 0
+    for name, a, b in cuts:
+        start, stop = round(a * 1000), round(b * 1000)
+        total += stop - start
+        previous = groups[-1] if groups else None
+        if previous is None or start > previous[2] or (start == previous[2] and mode == 'overlap'):
+            groups.append([f'part-{len(groups)+1:04d}', start, stop])
+        else:
+            previous[2] = max(previous[2], stop)
+        label, base, _ = groups[-1]
+        markers.append([label, name, a, b, (start-base)/1000, (stop-base)/1000])
+    unique = sum(b-a for _, a, b in groups)
+    report('merged.csv', ['name','start','end'], ([key,a/1000,b/1000] for key,a,b in groups))
+    report('marker-map.csv', ['part','name','source_start','source_end','local_start','local_end'], markers)
+    return dict(mode=mode, parts=len(groups), unique_seconds=unique/1000,
+                extra_seconds=(total-unique)/1000, mapped=len(markers))
+
 def main():
     data=rows(job['markers'],['name','start','end'])
     duration=num(job['duration'],.1,359999.999)
@@ -74,9 +95,12 @@ def main():
     for k,a,b in cuts:
         if a<end:conflicts.append(k)
         end=max(b,end)
+    if 'merge' in job:need(job['merge'] in ('overlap','touching'), 'merge must be overlap or touching')
     report('cuts.csv',['name','start','end'],cuts)
     write('preview.txt','\n'.join(f'{stamp(a)}   {stamp(b)}   {k}' for k,a,b in cuts))
-    return {'count':len(cuts),'sum_clip_seconds':round(sum(b-a for k,a,b in cuts),3),'overlap_review':conflicts,'cuts':cuts}
+    run_info={'count':len(cuts),'sum_clip_seconds':round(sum(b-a for k,a,b in cuts),3),'overlap_review':conflicts,'cuts':cuts}
+    if 'merge' in job:run_info['merge']=combine(cuts,job['merge'])
+    return run_info
 
 if __name__=="__main__":
     try: run()
