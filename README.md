@@ -28,7 +28,7 @@ Download one ZIP below and extract it. Open WORKSPACE.html in desktop Chrome or 
 | [Subtitle Term Finder](downloads/subtitle-term-finder.zip) | 1.1.0 | Find a whole word or phrase across cues and save matching timecodes. |
 | [MP4 Size Lite](downloads/video-compressor-lite.zip) | 1.2.0 | Compare the source and compressed clip at a shared time and check the size cap. |
 | [Video Trim Lite](downloads/video-creator-lite.zip) | 1.2.0 | Line up the original and the trimmed MP4 using the cut offset. |
-| [Video Size Check](downloads/video-resolution-checker.zip) | 1.1.0 | Choose multiple source videos and check their file list before inspection. |
+| [Video Size Check](downloads/video-resolution-checker.zip) | 1.2.0 | Preview clips offline. Compare player and stored dimensions and flag rotation-dependent layouts in orientation.csv with ffprobe. |
 | [Video Cut Planner](downloads/video-timestamp-planner.zip) | 1.1.0 | Check the marker sheet and runtime before generating the cut list. |
 
 ## Try one real job before you choose a tool
